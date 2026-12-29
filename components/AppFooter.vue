@@ -69,7 +69,28 @@
     <div class="container hub-footer__bottom">
       <p>© {{ year }} {{ t("footer.copyright") }}</p>
       <p>
-        {{ t("footer.builtWith") }}
+        <!-- One sentence per locale with the two project links as slots. -->
+        <i18n-t keypath="footer.builtWith" tag="span" scope="global">
+          <!-- No whitespace inside the links: the sentence ends right after
+               "markuxt", and a stray text node would show as "markuxt ." -->
+          <template #nuxt
+            ><a href="https://nuxt.com" target="_blank" rel="noopener"
+              >Nuxt<span class="hub-sr-only">{{
+                t("hub.communities.newTab")
+              }}</span></a
+            ></template
+          >
+          <template #markuxt
+            ><a
+              href="https://github.com/markuxt/markuxt"
+              target="_blank"
+              rel="noopener"
+              >markuxt<span class="hub-sr-only">{{
+                t("hub.communities.newTab")
+              }}</span></a
+            ></template
+          >
+        </i18n-t>
         ·
         <a
           v-if="universityUrl"

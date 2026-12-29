@@ -762,7 +762,8 @@ body table:has(thead) {
   margin-left: 0.35em;
   border-top: 2px solid currentColor;
   border-right: 2px solid currentColor;
-  transform: rotate(-45deg);
+  /* The arrow's ink sits above its box centre; drop it onto the text's. */
+  transform: translateY(0.08em) rotate(-45deg);
 }
 
 /* Progressive scroll reveal. Content is visible by default; a body-end script
@@ -982,9 +983,8 @@ html.js .hub-reveal--pending.is-visible {
    -------------------------------------------------------------------------- */
 .hub-stats {
   padding-block: var(--spacing-2xl);
+  /* Solid brand surface — deliberately without the page grid. */
   background-color: var(--surface-brand);
-  background-image: var(--page-grid-pattern-strong);
-  background-size: 40px 40px;
   color: var(--color-on-brand);
 }
 
@@ -1228,10 +1228,15 @@ html[data-color-mode="dark"] .hub-card {
   color: var(--color-text);
 }
 
+/* The tags row is the card's 1fr row, so on a card whose text is shorter than
+   its row neighbours it is taller than its badges. Keep the badges at their own
+   height, packed to the top — never stretched to the row. */
 .hub-card__tags {
   grid-area: tags;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
   gap: var(--spacing-xs);
   margin-bottom: var(--spacing-lg);
 }
@@ -1277,7 +1282,7 @@ html[data-color-mode="dark"] .hub-card {
   color: var(--color-text-muted);
 }
 
-/* 72 × 72 mark tile: a real logo (AIM, CPU) or a typographic monogram. */
+/* 72 × 72 mark tile: a community's own logo, else the University mark (app.config.ts). */
 .hub-mark {
   position: relative;
   display: flex;
@@ -1301,24 +1306,6 @@ html[data-color-mode="dark"] .hub-card {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-.hub-mark--frame::after {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 2px solid var(--mark-frame, #00d9ff);
-  pointer-events: none;
-}
-
-.hub-mark--corner::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 14px;
-  height: 14px;
-  background: var(--mark-corner, #00d9ff);
 }
 
 html[data-color-mode="dark"] .hub-mark--logo {

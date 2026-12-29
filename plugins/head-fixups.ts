@@ -4,8 +4,8 @@
  *     here (Lora is self-hosted, CJK uses system fonts), and a render-blocking
  *     stylesheet from fonts.googleapis.com stalls first paint for visitors in
  *     mainland China;
- *  2. prefix root-relative icon hrefs with app.baseURL — the layer's
- *     `/images/logo.png` favicon 404s under the GitHub Pages subpath.
+ *  2. prefix root-relative icon hrefs with app.baseURL — the site's own
+ *     `/images/logo.svg` favicon would 404 under a sub-path deployment.
  * Runs on the server (SSR / prerender) and on the client.
  */
 import { injectHead } from "#app/composables/head";

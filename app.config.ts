@@ -1,12 +1,14 @@
 /**
- * Community directory — ONE array. Adding a fifth site is one entry here plus
+ * Community directory — ONE array. Adding another site is one entry here plus
  * its six i18n keys (`communities.<id>.short/name/nameEn/nameZh/kind/tagline`)
  * in src/i18n/en.json and zh-CN.json; the home grid, the footer and the About
  * page pick it up automatically.
  *
- * Marks: use a team's own `logo` pair when it publishes one (files under
- * src/public/images/communities/), otherwise a `monogram` tile. Never use the
- * University's logo or coat of arms as a community mark.
+ * Marks: a team that publishes its own logo sets `logo` (files under
+ * src/public/images/communities/). A team without one — Trent 105 and CSL
+ * included — is shown with the University mark, the same square castle device
+ * the site itself uses (src/public/images/logo.svg). That default lives in
+ * HubCommunityMark.vue; nothing to set per entry.
  */
 export interface HubCommunity {
   /** 'aim' | 'cpu' | 'trent105' | 'csl' — also the i18n key namespace */
@@ -28,12 +30,11 @@ export interface HubCommunity {
   accent: { light: string; dark: string };
   /** Second colour of the two-tone bar (defaults to `accent`). */
   accentAlt?: { light: string; dark: string };
-  /** Public paths WITHOUT the base — resolved through usePublicAsset(). */
+  /** Public paths WITHOUT the base — resolved through usePublicAsset().
+   *  Omit to use the University mark (the site's own logo). */
   logo?: { light: string; dark: string; inset?: number };
-  /** Used when there is no logo. */
-  monogram?: string;
-  /** Monogram tile colours; `corner` and `frame` are mutually exclusive devices. */
-  tile?: { bg: string; fg: string; corner?: string; frame?: string };
+  /** Tile colours behind the logo (visible through transparent PNGs). */
+  tile: { bg: string; fg: string };
 }
 
 declare module "nuxt/schema" {
@@ -106,8 +107,8 @@ export default defineAppConfig({
         },
         accent: { light: "#0a2540", dark: "#00d9ff" },
         accentAlt: { light: "#00d9ff", dark: "#009bc1" },
-        monogram: "T105",
-        tile: { bg: "#0a2540", fg: "#ffffff", corner: "#00d9ff" },
+        // No logo of its own → the University mark.
+        tile: { bg: "#0f263a", fg: "#ffffff" },
       },
       {
         id: "csl",
@@ -124,8 +125,8 @@ export default defineAppConfig({
         },
         accent: { light: "#00d9ff", dark: "#00d9ff" },
         accentAlt: { light: "#0a2540", dark: "#9fa8b1" },
-        monogram: "CSL",
-        tile: { bg: "#0a2540", fg: "#ffffff", frame: "#00d9ff" },
+        // No logo of its own → the University mark.
+        tile: { bg: "#0f263a", fg: "#ffffff" },
       },
     ],
   },

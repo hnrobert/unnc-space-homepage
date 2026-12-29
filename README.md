@@ -1,8 +1,8 @@
-# unnc.space — student communities at the University of Nottingham Ningbo China
+# unnc.space — University of Nottingham Ningbo China
 
-**unnc.space** is the student-run front door to the University of Nottingham Ningbo China's technology communities: one bilingual page that says what the university is, links to four student-run sites, and republishes summaries of the university's own news stories about them. It is built with [Nuxt 4](https://nuxt.com/) and the [@markuxt/markuxt](https://github.com/markuxt/markuxt) layer, and deploys as a static site.
+**unnc.space** introduces the University of Nottingham Ningbo China — China's first Sino-foreign cooperative university, founded in 2004 — on one bilingual page, links to the teams, societies and labs whose sites live under the domain, and republishes summaries of the university's own news stories about them. It is built with [Nuxt 4](https://nuxt.com/) and the [@markuxt/markuxt](https://github.com/markuxt/markuxt) layer, and deploys as a static site.
 
-> **Not an official publication.** unnc.space is run by students and is not an official publication of the University of Nottingham Ningbo China. Each linked site is owned and maintained by its own team; the hub only points the way. University facts are paraphrased from [nottingham.edu.cn](https://www.nottingham.edu.cn) and link back to their sources; photographs are © University of Nottingham Ningbo China and are credited wherever they appear. The University's logo and coat of arms are not used on this site.
+> **Not an official publication.** unnc.space is not an official publication of the University of Nottingham Ningbo China. Each linked site is owned and maintained by its own team; the hub only points the way. University facts are paraphrased from [nottingham.edu.cn](https://www.nottingham.edu.cn) and link back to their sources; photographs are © University of Nottingham Ningbo China and are credited wherever they appear. The University mark (the square castle device from the brand assets) is the site icon and stands in for communities without a mark of their own.
 
 ## The communities
 
@@ -18,7 +18,7 @@
 The site extends the markuxt layer and keeps its header, language switcher, colour-mode toggle, news pages and error page. On top of that the hub:
 
 - **replaces the home page** (`pages/index.vue`) with a hero, a sourced numbers strip, the community cards, a short introduction to the university, a "Life at UNNC" section, the latest news and a closing call to action;
-- **replaces the footer** (`components/AppFooter.vue`) with a version that carries the disclaimer above and links the four communities;
+- **replaces the footer** (`components/AppFooter.vue`) with a version that carries the disclaimer above, links the communities and credits Nuxt and markuxt;
 - **adds an About page** (`pages/about.vue`) with the university facts, an explanation of the portal, and the full credits and source list;
 - **adds a site-wide "Skip to content" link** (`layouts/default.vue`, a layout override): it is the first element of the document, so it is the first Tab stop on every page and moves focus to the `<main>` landmark;
 - **hides the layer's members, projects, publications and positions sections** — the hub has no people directory or recruitment pages. Their content directories do not exist, `nuxt.config.ts` keeps the routes out of the prerendered output, and `middleware/sections.global.ts` turns client-side navigation to them into a 404;

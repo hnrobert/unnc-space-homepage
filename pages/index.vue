@@ -14,7 +14,7 @@
         <div class="hub-reveal">
           <HubSectionHead
             :overline="t('hub.communities.overline')"
-            :title="t('hub.communities.title')"
+            :title="communityTitle"
             :description="t('hub.communities.description')"
           />
         </div>
@@ -173,6 +173,15 @@ const tiles = computed(() =>
 const locale = useActiveLocale();
 const defaultLocale = useDefaultLocale();
 const localeOrder = useLocaleOrder();
+
+// The communities heading is just the list of them — no slogan — and follows
+// the active locale's list style ("A, B, C and D" / "A、B、C和D").
+const communityTitle = computed(() =>
+  new Intl.ListFormat(locale.value, {
+    style: "long",
+    type: "conjunction",
+  }).format(communities.value.map((community) => t(community.shortKey))),
+);
 const { data: news } = await useAsyncData(
   () => `hub-news-${locale.value}`,
   async () => {

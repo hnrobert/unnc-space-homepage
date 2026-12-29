@@ -51,9 +51,11 @@ export default defineNuxtConfig({
     prerenderErrorPages: true,
   },
 
-  // Head — the hub mark (src/public/images/logo.png) doubles as the favicon, so the
-  // layer's own <link rel="icon" href="/images/logo.png"> resolves to it (same href → one tag).
-  // The apple-touch-icon is base-prefixed at render time by plugins/head-fixups.ts.
+  // Head — the site icon is the University mark (src/public/images/logo.svg, the
+  // square castle device from the brand assets); favicon.png / apple-touch-icon.png
+  // are PNG renders of it for browsers and home screens that want a bitmap. Declaring
+  // our own `rel="icon"` makes the layer drop its default `/images/logo.png` one.
+  // Root-relative icon hrefs are base-prefixed at render time by plugins/head-fixups.ts.
   // `lang` is the document default; the layer layout re-declares it per locale on every
   // page, and the error page (which renders without the layout) keeps this one.
   app: {
@@ -62,7 +64,17 @@ export default defineNuxtConfig({
         lang: "en",
       },
       link: [
-        { rel: "icon", type: "image/png", href: "/images/logo.png" },
+        {
+          rel: "icon",
+          type: "image/svg+xml",
+          href: "/images/logo.svg",
+        },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "512x512",
+          href: "/images/favicon.png",
+        },
         { rel: "apple-touch-icon", href: "/images/apple-touch-icon.png" },
       ],
       script: [
@@ -112,8 +124,10 @@ export default defineNuxtConfig({
   // and home page are overridden, and the hub has no members.
   appConfig: {
     markuxt: {
+      // The University mark — same file as the favicon and the default
+      // community mark.
       logo: {
-        src: "/images/logo.png",
+        src: "/images/logo.svg",
       },
       navigation: [
         { to: "/", labelKey: "nav.home" },
