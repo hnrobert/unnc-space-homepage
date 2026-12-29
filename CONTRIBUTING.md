@@ -1,172 +1,67 @@
-# Content Guide
+# Contributing
 
-This guide explains how to manage content for a site built from the **markuxt template**. It applies to any lab/institute site cloned from this template.
+unnc.space is the student-run hub for the University of Nottingham Ningbo China's technology communities. It is built with Nuxt 4 and the [@markuxt/markuxt](https://github.com/markuxt/markuxt) layer: content is Markdown and JSON under `src/`, and code lives at the repository root. Pull requests are welcome — a stale fact, a new news summary or a new community card are all small, self-contained changes.
 
-## Directory Structure
+## Before you start
 
 ```bash
-src/
-├── i18n/                     # Internationalization dictionaries
-│   ├── en.json               # English UI strings
-│   └── zh-CN.json            # Simplified Chinese UI strings
-├── members/                  # Team member profiles
-│   ├── staff/                # Faculty and staff
-│   │   └── assets/           # Staff photos (WebP/JPG)
-│   ├── research-students/    # PhD and research students
-│   ├── research-assistants/  # Research assistants
-│   └── alumni/               # Former members
-├── news/                     # News and announcements
-├── publications/             # Research publications by year
-├── projects/                 # Research projects
-│   └── {project-slug}/
-│       ├── index.md          # Project content
-│       └── assets/           # Project images, SVGs, videos
-├── positions/                # Open positions
+pnpm install
+pnpm dev            # http://localhost:3000
+pnpm run generate   # static site → .output/public/
+```
+
+`nuxt generate` exits 0 even when a route fails to render, so scan the build log for `ERROR`, `WARN`, `request error` or `Cannot`. The only expected warnings are the Browserslist `caniuse-lite` notice, Vite's "A comment" annotation, and Nuxt's `NUXT_B3011` notice about two files named `ProseImg` — that is the intentional `components/content/ProseImg.vue` override replacing the layer's file.
+
+## Directory structure
+
+```bash
+src/                  # Nuxt Content root — Markdown and translations only (no code here)
+├── i18n/
+│   ├── en.json       # English UI strings
+│   └── zh-CN.json    # Simplified Chinese UI strings — the same keys as en.json
+├── news/             # News articles, English + Chinese variants
+│   └── readme.md     # Frontmatter reference (_hidden: true)
 └── public/
-    └── images/               # Static images (logo, carousel, etc.)
+    ├── images/       # Photographs, community marks, the hub mark
+    └── fonts/        # Self-hosted Lora
 ```
 
-### Asset Co-location
+The hub has no members, publications, projects or positions. Those layer sections are hidden: their content directories do not exist, `nuxt.config.ts` keeps their routes out of the prerendered output, and `middleware/sections.global.ts` answers client-side navigation to them with a 404. Do not re-create them.
 
-Images and media are stored alongside the content that uses them, inside `assets/` subdirectories.
+## News items
 
-**Shared category assets** — single-file content types (members, publications, news):
-
-```bash
-src/members/staff/
-  jane-doe.md                # image: assets/jane-doe.webp
-  assets/
-    jane-doe.webp
-```
-
-**Per-content assets** — folder-based content (projects):
-
-```bash
-src/projects/my-project/
-  index.md                   # image: assets/banner.svg
-  assets/
-    banner.svg
-    photo.jpg
-```
-
-In Markdown, reference co-located assets with relative paths:
-
-```markdown
-![Project Banner](./assets/banner.svg)
-```
-
-## Content Types
-
-### Members (`/members`)
-
-Team member profiles organized by category: **staff**, **research-students**, **research-assistants**, **alumni**.
-
-**Key fields**: `name`, `role`, `email`, `image`, `category`, `order`
-
-### News (`/news`)
-
-News articles and announcements.
-
-**Key fields**: `title`, `date`, `tags`, `description`
-
-### Publications (`/publications`)
-
-Research publications organized by year.
-
-**Key fields**: `title`, `authors`, `year`, `doi`, `venue`, `keywords`
-
-### Projects (`/projects`)
-
-Research projects with status tracking.
-
-**Key fields**: `title`, `description`, `status`, `year`, `image`, `funded`
-
-**Status options**: `open`, `ongoing`, `completed`, `maintained`
-
-### Positions (`/positions`)
-
-Open positions for recruitment.
-
-**Key fields**: `title`, `description`, `type`, `requirements`, `email`
-
-## Adding New Content
-
-1. Navigate to the appropriate content directory.
-2. Create a new `.md` file (copy the frontmatter from an existing file or the directory's `readme.md` template).
-3. Fill in the required and optional fields.
-4. Write your content in Markdown below the frontmatter.
-5. Commit and push — changes deploy automatically.
-
-### Single-file vs. Folder Content
-
-Both patterns are available for **all content types** (members, news, publications, projects, positions):
-
-| Pattern             | When to use                                 | Example                                    |
-|---------------------|---------------------------------------------|--------------------------------------------|
-| Single `.md` file   | Simple content, no dedicated assets         | `news/my-article.md`                       |
-| Folder + `index.md` | Content with its own images/videos/diagrams | `projects/my-project/index.md` + `assets/` |
-
-Use the folder pattern whenever you need assets scoped to a single piece of content (avoiding naming collisions with other files in the same directory).
-
-## Hiding Content
-
-To hide a file from a listing (e.g. template/example files):
+Each article is one Markdown file per language in `src/news/`, named `<YYYY-MM-DD>-<slug>.md` and `<YYYY-MM-DD>-<slug>.zh-CN.md`. The Chinese file shares the route of the English one and fields merge per field (current locale → default → other variants), so a partial variant inherits what it omits — but write both files in full.
 
 ```yaml
 ---
-_hidden: true
+title: "UNNC hosts 30-Hour AI Hackathon"   # required
+date: "2026-04-03"                         # required — quote it; the index drops items whose date is not a string
+tags: ["CPU", "Hackathon", "AI"]           # optional — the card shows the first three
+description: "One-sentence card excerpt."  # optional
+source: "https://www.nottingham.edu.cn/…"  # the official article this summary is based on
 ---
 ```
 
-## Image Guidelines
+The body is two or three short paragraphs followed by a `Source: [nottingham.edu.cn](…)` line (`来源：` in Chinese) linking the original. Every item summarises an official UNNC story: quote only facts that appear in the source and do not copy university text verbatim. Images go in `src/public/images/` (JPEG, at most 1600 px wide and 300 KB) and are referenced as `![alt](/images/<file>.jpg){width=<px> height=<px>}`; the site base-prefixes the path and uses the dimensions to keep the layout stable while the image loads. If the original is Chinese-only, say so in the English post.
 
-- **Members**: 400×400px (square), WebP preferred
-- **Projects**: 800×600px or 1200×800px, SVG for diagrams, WebP/JPG for photos
-- **News**: 800×450px (16:9), WebP recommended
-- **Naming**: lowercase, hyphenated filenames matching the content slug
+To hide a file from the listing, add `_hidden: true` to its frontmatter.
 
-## Internationalization (i18n)
+## UI strings
 
-The site supports English (`en`) and Simplified Chinese (`zh-CN`). Language is auto-detected from the browser and can be switched via the header toggle.
+All interface text lives in `src/i18n/en.json` and `src/i18n/zh-CN.json` as flat dotted keys. The two files are a contract: every key must exist in both, and the Chinese value must be real Chinese, not an English left-over (proper nouns and technical terms excepted). The layer reads the `site.*`, `nav.*`, `footer.*`, `news.*`, `code.*` and `error.*` keys; the hub's own components read `hub.*`, `communities.*` and `about.*`. Keep UI text in sentence case.
 
-### UI Strings
+## Adding a community
 
-All UI strings are stored in `src/i18n/`:
+1. Add one entry to `hub.communities` in `app.config.ts`: `id`, `url`, the six i18n key names, three tags per language, an `accent` pair (light / dark) and either a `logo: { light, dark }` pair (files under `src/public/images/communities/`) or a `monogram` and `tile` colours.
+2. Add six keys to **each** locale file: `communities.<id>.short`, `.name`, `.nameEn`, `.nameZh`, `.kind`, `.tagline`.
+3. Open a pull request. The card grid, the footer and the About page pick the entry up automatically.
 
-- `en.json` — English
-- `zh-CN.json` — Simplified Chinese
+Never use the University's logo or coat of arms as a community mark; if a team has no mark of its own, use a monogram tile.
 
-To add or update a UI string, edit both files. Keep the dot-namespaced keys identical across locales.
+## Spelling and formatting
 
-### Content Locale
-
-Localize a Markdown file by adding a locale suffix:
-
-| Filename        | Locale             |
-|-----------------|--------------------|
-| `page.md`       | English (default)  |
-| `page.zh-CN.md` | Simplified Chinese |
-
-**Localizing a member profile:**
-
-```bash
-src/members/staff/
-  jane-doe.md           # English (default)
-  jane-doe.zh-CN.md     # Chinese translation
-  assets/
-    jane-doe.webp       # Shared photo
-```
-
-**Localizing a project:**
-
-```bash
-src/projects/my-project/
-  index.md              # English (default)
-  index.zh-CN.md        # Chinese translation
-  assets/               # Shared assets
-    banner.svg
-```
+New proper nouns and technical terms go into the `cSpell.words` list in `.vscode/settings.json` so the workspace stays free of unknown-word diagnostics. New `.vue`/`.ts` files use 2-space indentation; Markdown, YAML and JSON use 2-space indentation and end with a single newline.
 
 ## Deployment
 
-Content changes are automatically deployed when pushed to the `main` branch via GitHub Actions.
+Changes deploy automatically when pushed to the `main` branch: `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages, and `.github/workflows/edgeone.yml` is run manually for the `unnc.space` deployment. After a build, `.output/public` must contain `index.html`, `about/`, `news/` (one directory per article), `images/`, `fonts/`, `_nuxt/`, `_markuxt/`, `404.html` and `200.html` — and no `members/`, `projects/`, `publications/` or `positions/` directories.

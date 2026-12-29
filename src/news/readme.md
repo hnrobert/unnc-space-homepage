@@ -9,8 +9,8 @@ _hidden: true
 # title [Required]: News title
 title: News Template
 
-# date [Required]: Publication date (YYYY-MM-DD format)
-date: 2024-01-01
+# date [Required]: Publication date (YYYY-MM-DD format, quoted so YAML keeps it a string)
+date: "2024-01-01"
 
 # tags [Optional]: News tags for categorization
 tags: [announcement]

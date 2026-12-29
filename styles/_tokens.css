@@ -1,21 +1,45 @@
-/* ============================================
-   Design Tokens — CSS Custom Properties
-   These are optional overrides on top of the
-   preset selected in nuxt.config.ts.
-   ============================================ */
+/* ==========================================================================
+   unnc.space — design tokens that do NOT change with the colour mode
+   Typography (self-hosted Lora + system stacks), spacing, square radii and
+   transitions. Every colour token lives in _theme.css and is declared twice
+   there (:root for light, html[data-color-mode='dark'] for dark).
+
+   Loaded AFTER the markuxt layer CSS (styles/main.css → _tokens.css →
+   _theme.css), so a rule here wins over the layer at equal specificity.
+   ========================================================================== */
+
+/* Lora — the University's sanctioned free serif (its brand book pairs Lora with
+   Source Han Serif). Latin subset, variable weight 400–700, self-hosted so no
+   request ever goes to fonts.googleapis.com; CJK glyphs fall through to the
+   system sans stacks below. The src is a RELATIVE asset import on purpose:
+   Vite emits the file next to the entry stylesheet under _nuxt/ with a hashed
+   name, which honours app.baseURL on the GitHub Pages subpath. (A public-dir
+   path such as /fonts/x.woff2 written inside url() would stay root-relative
+   and 404 there — build public URLs with usePublicAsset() instead.) */
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../src/public/fonts/lora-latin-var.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
-  /*
-   * Theme colors come from markuxt's preset + mode system.
-   * Only add color overrides here if you intentionally want to replace
-   * the preset across both light and dark modes.
-   */
+  /* Typography — Lora for Latin display (Georgia is the brand's own Lora
+     substitute, so Latin still degrades to a serif if the webfont fails);
+     CJK deliberately falls through to the brand's sanctioned system sans.
+     Body = the official site's own system stack. */
+  --font-display: 'Lora', Georgia, 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'Segoe UI',
+    Roboto, Arial, 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB',
+    'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
-  /* Typography */
-  --font-display: 'Fraunces', serif;
-  --font-body: 'DM Sans', sans-serif;
-
-  /* Spacing */
+  /* Spacing — layer defaults */
   --spacing-xs: 0.25rem;
   --spacing-sm: 0.5rem;
   --spacing-md: 1rem;
@@ -25,31 +49,27 @@
   --spacing-3xl: 4rem;
   --spacing-4xl: 6rem;
 
-  /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-  --radius-full: 9999px;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+  /* Border radius — square geometry (the brand's "castle square" device).
+     --radius-full makes the layer's pills (language switcher, badges, colour
+     toggle) square automatically. */
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 4px;
+  --radius-full: 2px;
 
   /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 350ms ease;
+  --transition-fast: 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  --transition-slow: 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
 
   /* Layout */
   --header-height: 80px;
   --card-min-width: 280px;
   --touch-target-size: 44px;
 
-  /* Breakpoints */
+  /* Breakpoints (values only — not usable inside @media) */
   --breakpoint-sm: 480px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;

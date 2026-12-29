@@ -1,3 +1,1718 @@
-/* Seaside is the default theme in markuxt — no color overrides needed.
- * This file is intentionally left empty. Customize _tokens.css for
- * spacing, typography, and radius adjustments. */
+/* ==========================================================================
+   unnc.space — hub theme
+   University of Nottingham Ningbo China brand system as the seed: Nottingham
+   Blue, Portland Stone paper, white cards, Rebel's Gold as the single
+   signature accent (decorative, or text on blue only), a deep Trent-teal for
+   links, square geometry, Lora for display.
+
+   Load order: layer CSS → _tokens.css (fonts, spacing, radii, transitions) →
+   this file. Rules here therefore win at equal specificity, but:
+   - dark-mode tokens must live under html[data-color-mode='dark'] (0,1,1),
+     which beats :root regardless of order;
+   - layer component CSS is *scoped* (.class[data-v-hash] = 0,2,0) and page
+     chunks can load after this file, so every layer restyle is prefixed with
+     `body` (0,2,1 / 0,3,1);
+   - no :deep() here (only valid inside SFC <style scoped>).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Light tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* colour roles */
+  --color-primary: #10263b; /* Nottingham Blue — headings, ink, primary button */
+  --color-primary-light: #405162; /* brand 80% blue tint */
+  --color-secondary: #176f6e; /* deep teal (Trent Turquoise darkened) — links, overlines, active */
+  --color-secondary-light: #37b4b0; /* Trent Turquoise — decorative only */
+  --color-accent: #deb406; /* Rebel's Gold — decorative + on-brand surfaces only */
+  --color-accent-hover: #c7a000;
+  --color-bg: #faf6ef; /* Portland Stone — page */
+  --color-bg-alt: #ffffff; /* cards */
+  --color-text: #10263b;
+  --color-text-muted: #5f6c79; /* between the brand 60% and 80% tints, for AA */
+  --color-border: #cfd4d8; /* brand 20% blue tint */
+
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-on-accent: #10263b; /* ink on gold: 7.81:1 */
+  --color-on-brand: #ffffff;
+  --color-on-brand-muted: rgb(255 255 255 / 0.82);
+  --color-on-brand-soft: rgb(255 255 255 / 0.36);
+
+  --surface-brand: #10263b;
+  --surface-brand-strong: #1b3b57;
+  --surface-raised: #ffffff;
+  --surface-soft: rgb(255 255 255 / 0.6);
+  --surface-soft-strong: rgb(255 255 255 / 0.8);
+  --surface-frosted: rgb(250 246 239 / 0.9); /* header pills on stone */
+  --surface-frosted-strong: rgb(255 255 255 / 0.96);
+  --surface-overlay: rgb(16 38 59 / 0.72);
+  --surface-media-overlay: rgb(16 38 59 / 0.88);
+  --surface-code: #f6f3ec;
+  --surface-code-header: #ebe6da;
+  --surface-code-hover: rgb(16 38 59 / 0.06);
+  --surface-code-line: #f6f3ec;
+  --surface-table-row-alt: #fdfbf9;
+
+  /* the castle-square grid backdrop */
+  --page-grid-color: rgb(16 38 59 / 0.045);
+  --page-grid-color-strong: rgb(16 38 59 / 0.07);
+  --page-grid-pattern:
+    linear-gradient(var(--page-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid-color) 1px, transparent 1px);
+  --page-grid-pattern-strong:
+    linear-gradient(var(--page-grid-color-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--page-grid-color-strong) 1px, transparent 1px);
+
+  /* 0.97, not the layer's 0.88: at the top of the home page the fixed header sits over the
+     dark hero, and a 12% see-through stone veil darkens it to ~#DEDDD9, where the muted
+     sub-line (3.96:1) and the teal active link (4.37:1) fall below AA. At 0.97 they are
+     4.67:1 / 5.16:1 over the worst case. */
+  --header-bg: rgb(250 246 239 / 0.97);
+  --header-bg-strong: rgb(250 246 239 / 0.98);
+  --header-shadow: 0 1px 0 rgb(16 38 59 / 0.08), 0 8px 24px rgb(16 38 59 / 0.06);
+  --nav-hover-bg: rgb(16 38 59 / 0.06);
+
+  --accent-soft: rgb(222 180 6 / 0.16);
+  --accent-shadow: 0 10px 24px -10px rgb(16 38 59 / 0.5);
+  --accent-shadow-soft: 0 4px 12px rgb(16 38 59 / 0.16);
+  --control-shadow: 0 1px 2px rgb(16 38 59 / 0.08);
+
+  --carousel-dot: rgb(255 255 255 / 0.5); /* hero overridden; kept for completeness */
+  --carousel-dot-hover: rgb(255 255 255 / 0.8);
+  --carousel-progress-track: rgb(255 255 255 / 0.2);
+
+  --footer-link: rgb(255 255 255 / 0.82);
+  --footer-link-muted: rgb(255 255 255 / 0.7);
+  --footer-border: rgb(255 255 255 / 0.14);
+
+  --status-open-bg: #fbefc7;
+  --status-open-text: #7a4a00;
+  --status-open-solid: #deb406;
+  --status-ongoing-bg: #dcecf8;
+  --status-ongoing-text: #1e4e79;
+  --status-ongoing-solid: #009bc1;
+  --status-completed-bg: #d8f1e8;
+  --status-completed-text: #0f5f45;
+  --status-completed-solid: #37b4b0;
+  --status-maintained-bg: #ece4f6;
+  --status-maintained-text: #4c2a7a;
+  --status-maintained-solid: #792d85;
+
+  --code-success: #1f6f4d;
+  --mermaid-node-bg: #ffffff;
+  --mermaid-node-border: #176f6e;
+  --mermaid-node-text: #10263b;
+  --mermaid-line: #5f6c79;
+
+  /* crisp, low shadows (colour-dependent, hence here and in the dark block) */
+  --shadow-sm: 0 1px 0 rgb(16 38 59 / 0.06);
+  --shadow-md: 0 1px 2px rgb(16 38 59 / 0.06), 0 2px 6px rgb(16 38 59 / 0.05);
+  --shadow-lg: 0 2px 4px rgb(16 38 59 / 0.06), 0 10px 24px rgb(16 38 59 / 0.08);
+  --shadow-xl: 0 4px 8px rgb(16 38 59 / 0.06), 0 18px 40px rgb(16 38 59 / 0.12);
+
+  /* hub-only tokens (not read by the layer) */
+  --hub-gold: #deb406;
+  --hub-turquoise: #37b4b0;
+  --hub-surface-tint: #fdfbf9; /* 40% Portland Stone tint — alternating section bands */
+  --hub-border-strong: #9fa8b1; /* brand 40% blue tint — hover / focus frames */
+  --hub-section-y: clamp(64px, 9vw, 112px);
+  --hub-grid-gap: 24px;
+  --hub-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Dark tokens — only what changes; everything else inherits from :root
+   -------------------------------------------------------------------------- */
+html[data-color-mode='dark'] {
+  --color-primary: #f4f0e8; /* headings: warm off-white */
+  --color-primary-light: #b7c7d6;
+  --color-secondary: #4fc4c0; /* links: Trent Turquoise lifted */
+  --color-secondary-light: #37b4b0;
+  --color-accent: #ebc51d;
+  --color-accent-hover: #f3cf2b;
+  --color-bg: #0c1b2c; /* dark Nottingham Blue */
+  --color-bg-alt: #13283c; /* cards */
+  --color-text: #d6dee6;
+  --color-text-muted: #9daebd;
+  --color-border: #27405a;
+
+  --color-on-primary: #10263b;
+  --color-on-secondary: #10263b; /* ink on the lifted teal pill (white would be 1.78:1) */
+  --color-on-accent: #10263b;
+  --color-on-brand: #ffffff;
+  --color-on-brand-muted: rgb(255 255 255 / 0.82);
+  --color-on-brand-soft: rgb(255 255 255 / 0.36);
+
+  --surface-brand: #13293f;
+  --surface-brand-strong: #1a3550;
+  --surface-raised: #172e44;
+  --surface-soft: rgb(19 40 60 / 0.66);
+  --surface-soft-strong: rgb(19 40 60 / 0.82);
+  --surface-frosted: rgb(12 27 44 / 0.84);
+  --surface-frosted-strong: rgb(12 27 44 / 0.96);
+  --surface-overlay: rgb(4 12 22 / 0.78);
+  --surface-media-overlay: rgb(4 12 22 / 0.88);
+  --surface-code: #0f2235;
+  --surface-code-header: #15293e;
+  --surface-code-hover: rgb(255 255 255 / 0.08);
+  --surface-code-line: #0f2235;
+  --surface-table-row-alt: #0f2032;
+
+  --page-grid-color: rgb(244 240 232 / 0.04);
+  --page-grid-color-strong: rgb(244 240 232 / 0.07);
+
+  --header-bg: rgb(12 27 44 / 0.9); /* 0.82 let a bright hero sky lift the veil to 4.65:1 for muted text */
+  --header-bg-strong: rgb(12 27 44 / 0.96);
+  --header-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 8px 24px rgb(0 0 0 / 0.3);
+  --nav-hover-bg: rgb(244 240 232 / 0.08);
+
+  --accent-soft: rgb(235 197 29 / 0.16);
+  --accent-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
+  --accent-shadow-soft: 0 4px 12px rgb(0 0 0 / 0.3);
+  --control-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+
+  --carousel-dot: rgb(255 255 255 / 0.4);
+  --carousel-dot-hover: rgb(255 255 255 / 0.7);
+  --carousel-progress-track: rgb(255 255 255 / 0.2);
+
+  --footer-link: rgb(255 255 255 / 0.82);
+  --footer-link-muted: rgb(255 255 255 / 0.7);
+  --footer-border: rgb(255 255 255 / 0.14);
+
+  --status-open-bg: rgb(235 197 29 / 0.18);
+  --status-open-text: #f5d580;
+  --status-open-solid: #ebc51d;
+  --status-ongoing-bg: rgb(0 155 193 / 0.22);
+  --status-ongoing-text: #bfdbfe;
+  --status-ongoing-solid: #009bc1;
+  --status-completed-bg: rgb(55 180 176 / 0.2);
+  --status-completed-text: #a7f3d0;
+  --status-completed-solid: #37b4b0;
+  --status-maintained-bg: rgb(121 45 133 / 0.3);
+  --status-maintained-text: #ddd6fe;
+  --status-maintained-solid: #a35bb0;
+
+  --code-success: #6ee7a8;
+  --mermaid-node-bg: #172e44;
+  --mermaid-node-border: #4fc4c0;
+  --mermaid-node-text: #f4f0e8;
+  --mermaid-line: #9daebd;
+
+  --shadow-sm: 0 1px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px rgb(0 0 0 / 0.25);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 10px 24px rgb(0 0 0 / 0.35);
+  --shadow-xl: 0 4px 8px rgb(0 0 0 / 0.3), 0 18px 40px rgb(0 0 0 / 0.45);
+
+  --hub-gold: #ebc51d;
+  --hub-turquoise: #4fc4c0;
+  --hub-surface-tint: #0f2032;
+  --hub-border-strong: #3a5470;
+}
+
+/* --------------------------------------------------------------------------
+   3. Base overrides
+   -------------------------------------------------------------------------- */
+body {
+  background-size: 40px 40px; /* castle-square grid, 40 px cells */
+}
+
+a:hover {
+  color: var(--color-secondary); /* the layer's a:hover is gold = 1.97:1 on white */
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--color-primary);
+}
+
+html[data-color-mode='dark'] ::selection {
+  color: #f4f0e8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.01em; /* neutralises the layer's h1 -0.02em / 800 pairing */
+}
+
+html[lang='zh-CN'] body {
+  line-height: 1.75; /* CJK body copy breathes more */
+}
+
+html[lang='zh-CN'] h1,
+html[lang='zh-CN'] h2,
+html[lang='zh-CN'] h3 {
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+/* Chinese headings break at punctuation only, never inside a phrase such as
+   四个|学生社区 (keep-all); overflow-wrap is the safety valve for narrow
+   columns. Applied to headings and short labels, not to running copy. */
+html[lang='zh-CN'] h1,
+html[lang='zh-CN'] h2,
+html[lang='zh-CN'] h3,
+html[lang='zh-CN'] .hub-card__name,
+html[lang='zh-CN'] .hub-card__name-other,
+html[lang='zh-CN'] .hub-card__eyebrow,
+html[lang='zh-CN'] .hub-tile__title,
+html[lang='zh-CN'] .hub-stats__label,
+html[lang='zh-CN'] .hub-facts dt,
+html[lang='zh-CN'] .hub-facts dd,
+html[lang='zh-CN'] body .news-card .news-card__title,
+html[lang='zh-CN'] body .section-title .section-title__title,
+html[lang='zh-CN'] body .news-post-page .news-post__title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* Focus indicators: 3 px teal on light surfaces (5.9:1 / 7.1:1), gold on the
+   blue bands (7.8:1 / 8.9:1). Gold is never a ring on a light surface. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.hub-hero :focus-visible,
+.hub-stats :focus-visible,
+.hub-cta :focus-visible,
+.hub-footer :focus-visible {
+  outline-color: var(--hub-gold);
+}
+
+/* Forms: the layer ships none, but any future one inherits the geometry. */
+input,
+button,
+select,
+textarea {
+  font-family: inherit;
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   4. Layer component restyles (scoped CSS ⇒ body-prefixed selectors)
+   -------------------------------------------------------------------------- */
+/* Header: the wordmark is set in the body face, the mark is a square tile. */
+body .header .header__inner {
+  height: var(--header-height);
+}
+
+body .header .header__logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+body .header .header__logo-main {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+}
+
+body .header .header__logo-sub {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-size: 0.6875rem;
+}
+
+body .header .header__link {
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+body .header .header__link--active::after {
+  width: 100%;
+  height: 2px;
+  background: var(--hub-gold);
+  border-radius: 0;
+}
+
+body .header .header__hamburger span {
+  border-radius: 0;
+}
+
+body .header .header__mobile-link {
+  border-radius: 2px;
+}
+
+body .header .header__mobile-nav {
+  border-radius: 0 0 2px 2px;
+}
+
+/* vue-router treats /#communities as the home route, so that link also gets
+   .router-link-active on the home page — keep it neutral in the mobile menu. */
+body .header .header__mobile-link[href*='#'] {
+  background: transparent;
+  color: var(--color-text);
+}
+
+body .header .header__mobile-link[href*='#']:hover {
+  background: var(--nav-hover-bg);
+  color: var(--color-secondary);
+}
+
+/* Language switcher + colour toggle: square pills (via --radius-full). */
+body .lang-switcher.lang-switcher {
+  border-radius: 2px;
+  background: var(--surface-frosted);
+}
+
+body .lang-switcher .lang-switcher__btn {
+  border-radius: 2px;
+}
+
+body .color-mode-toggle.color-mode-toggle {
+  border-radius: 2px;
+}
+
+/* Buttons: flat, square, civic. */
+body .btn {
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  padding: 0.8rem 1.25rem;
+}
+
+body .btn.btn-primary {
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+}
+
+body .btn.btn-primary:hover {
+  background: var(--surface-brand-strong);
+  box-shadow: var(--accent-shadow-soft);
+}
+
+body .btn.btn-secondary {
+  border-width: 1px;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+body .btn.btn-secondary:hover {
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+/* Gold primary / outlined secondary on the blue bands (hero, CTA). */
+body .hub-hero .btn-primary,
+body .hub-cta .btn-primary {
+  background: var(--hub-gold);
+  color: var(--color-on-accent);
+}
+
+body .hub-hero .btn-primary:hover,
+body .hub-cta .btn-primary:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+body .hub-hero .btn-secondary,
+body .hub-cta .btn-secondary {
+  color: var(--color-on-brand);
+  border-color: var(--color-on-brand-soft);
+}
+
+body .hub-hero .btn-secondary:hover,
+body .hub-cta .btn-secondary:hover {
+  background: rgb(255 255 255 / 0.08);
+  color: var(--color-on-brand);
+}
+
+/* Generic cards / badges (hidden sections keep working if they ever return). */
+body .card {
+  border-radius: 2px;
+  box-shadow: var(--shadow-sm);
+}
+
+body .card:hover {
+  border-color: var(--hub-border-strong);
+}
+
+body .badge {
+  border-radius: 2px;
+}
+
+/* News card (layer NewsCard): white, square, hairline, sentence-case date. */
+body .news-card.news-card {
+  border-radius: 2px;
+  padding: var(--spacing-lg);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+body .news-card .news-card__date {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+body .news-card .news-card__title {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+body .news-card.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--hub-border-strong);
+}
+
+body .news-card.news-card:hover .news-card__title {
+  color: var(--color-primary);
+}
+
+body .news-card .news-card__tag {
+  border-radius: 2px;
+  background: var(--hub-surface-tint);
+  border: 1px solid var(--color-border);
+}
+
+body .news-card .news-card__link:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Section title (layer SectionTitle, used by /news). */
+body .section-title .section-title__overline {
+  text-transform: none;
+  letter-spacing: 0.04em;
+}
+
+body .section-title .section-title__title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+
+body .section-title .section-title__line {
+  border-radius: 0;
+  height: 3px;
+  width: 48px;
+  background: var(--hub-gold);
+}
+
+/* News pages: clear the fixed header. */
+body .news-page.news-page {
+  padding-top: calc(var(--header-height) + var(--spacing-2xl));
+}
+
+body .news-post-page.news-post-page {
+  padding-top: calc(var(--header-height) + var(--spacing-lg));
+}
+
+body .news-post-page .news-post__date {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+body .news-post-page .news-post__title {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+body .news-post-page .badge {
+  border-radius: 2px;
+  background: var(--hub-surface-tint);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+body .news-post-page .related-news__title {
+  font-weight: 600;
+}
+
+/* Reading column: the layer's article runs the full 1280 px container (~130
+   characters a line); cap header and prose at 960 px, keep the related grid wide. */
+body .news-post-page .news-post__header .container,
+body .news-post-page .news-post__content .container {
+  max-width: 960px;
+}
+
+body .news-post-page .prog-img {
+  border-radius: 2px;
+}
+
+/* Error page: tokens only (the layer renders it without header/footer). */
+body .error-page .error-page__code {
+  font-weight: 700;
+}
+
+body .error-page .error-page__title {
+  font-weight: 600;
+}
+
+/* Prose: square images and code chrome wherever markdown renders. */
+body .prog-img--limit {
+  border-radius: 2px;
+}
+
+/* Markdown images (components/content/ProseImg.vue override — a plain <img>, so it is valid
+   inside the paragraph markdown puts it in). Block-level, full column width; the width and
+   height attributes from the Markdown keep the aspect ratio, so there is no layout shift. */
+body .hub-prose-img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 2px;
+}
+
+body .code-block,
+body .news-post-page .code-block,
+body pre {
+  border-radius: 2px;
+}
+
+body table:has(thead) {
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hub primitives
+   -------------------------------------------------------------------------- */
+.hub-section {
+  padding-block: var(--hub-section-y);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.hub-section--tint {
+  background: var(--hub-surface-tint);
+  border-block: 1px solid var(--color-border);
+}
+
+.hub-section--brand {
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+}
+
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.hub-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: visually hidden until focused. */
+.hub-skip {
+  position: absolute;
+  top: var(--spacing-sm);
+  left: var(--spacing-sm);
+  z-index: 200;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--hub-gold);
+  transform: translateY(-200%);
+}
+
+.hub-skip:focus-visible {
+  transform: none;
+  outline-color: var(--hub-gold);
+}
+
+/* Skip-link target (the <main> landmark, layouts/default.vue): focus moves there
+   programmatically, so no ring is drawn around the whole content region. */
+#hub-main:focus-visible {
+  outline: none;
+}
+
+.hub-overline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0 0 var(--spacing-sm);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.hub-overline::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--hub-gold);
+}
+
+.hub-title {
+  margin: 0 0 var(--spacing-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--color-primary);
+  text-wrap: balance;
+}
+
+.hub-subtitle {
+  margin: var(--spacing-2xl) 0 var(--spacing-md);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+.hub-lede {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.hub-credit {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.hub-source {
+  margin: var(--spacing-lg) 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.hub-source a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* Internal link with a chevron; external link with an arrow — both drawn in
+   CSS so no glyph can turn into an emoji on some platforms. */
+.hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.hub-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hub-link::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.hub-link:hover::after {
+  transform: translate(2px, -2px) rotate(45deg);
+}
+
+/* External-link arrow (drawn in CSS so it can never turn into an emoji). The
+   anchor must be a flex container: an inline box ignores the pseudo-element's
+   width/height and the arrow collapses into a vertical bar. */
+.hub-ext {
+  display: inline-flex;
+  align-items: center;
+}
+
+.hub-ext::after {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-left: 0.35em;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+/* Progressive scroll reveal. Content is visible by default; a body-end script
+   (nuxt.config.ts app.head) adds .hub-reveal--pending ONLY to .hub-reveal
+   elements that start below the viewport (never under reduced motion or
+   without IntersectionObserver), and composables/useHubReveal.ts reveals them.
+   Hidden only under html.js, so a no-JS visitor sees everything. */
+html.js .hub-reveal--pending {
+  opacity: 0;
+}
+
+html.js .hub-reveal--pending.is-visible {
+  opacity: 1;
+  animation: hubReveal 0.7s var(--hub-ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Lists: the layer forces a bullet on every ul > li with !important, so the
+   reset needs the same importance (specificity then decides in our favour). */
+.hub-plain-list,
+.hub-plain-list ul {
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+}
+
+.hub-plain-list > li {
+  position: static;
+  margin: 0;
+  padding: 0;
+}
+
+.hub-plain-list > li::before {
+  content: none !important;
+}
+
+/* Disclaimer box (footer + About page). */
+.hub-disclaimer {
+  margin: 0;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgb(255 255 255 / 0.06);
+  border-left: 3px solid var(--hub-gold);
+  color: var(--color-on-brand);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  max-width: 34em;
+}
+
+.hub-disclaimer strong {
+  display: block;
+  margin-bottom: var(--spacing-xs);
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero
+   -------------------------------------------------------------------------- */
+.hub-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(560px, 86vh, 820px);
+  padding-block: var(--header-height) var(--spacing-xl);
+  background: var(--surface-brand); /* white text stays legible before the photo loads */
+  color: var(--color-on-brand);
+  overflow: hidden;
+}
+
+.hub-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+}
+
+.hub-hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 45%; /* keeps the clock tower */
+  transform: scale(1.08); /* headroom for the ≤ 24 px parallax */
+  will-change: transform;
+}
+
+/* Castle-square grid overlay (inline SVG); drifts one tile per cycle. */
+.hub-hero__grid {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  z-index: -1;
+  /* one extra tile right and top so the 40 px drift never exposes an edge;
+     sized explicitly — an inline SVG with `auto` size is 300 × 150 */
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  color: var(--hub-gold);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hub-hero__grid pattern rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+
+.hub-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(16 38 59 / 0.35), transparent 60%);
+  pointer-events: none;
+}
+
+.hub-hero__panel {
+  position: relative;
+  width: min(600px, 100%);
+  padding: clamp(28px, 4vw, 48px);
+  background: var(--surface-brand);
+  box-shadow: var(--shadow-xl);
+}
+
+/* the castle-square device: a gold bar at the panel's top-left corner */
+.hub-hero__panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 6px;
+  background: var(--hub-gold);
+}
+
+.hub-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0 0 var(--spacing-lg);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-hero__eyebrow::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--hub-gold);
+}
+
+.hub-hero__title {
+  margin: 0 0 var(--spacing-lg);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-on-brand);
+  text-wrap: balance;
+}
+
+.hub-hero__lede {
+  margin: 0 0 var(--spacing-xl);
+  max-width: 34em;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+.hub-hero__credit {
+  position: absolute;
+  right: var(--spacing-lg);
+  bottom: var(--spacing-md);
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgb(255 255 255 / 0.85);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+
+/* Hero motion (transform / opacity only). */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hub-hero__panel > * {
+    animation: hubRise 0.8s var(--hub-ease-out) both;
+  }
+
+  html.js .hub-hero__panel > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  html.js .hub-hero__panel > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  html.js .hub-hero__panel > *:nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .hub-hero__grid {
+    animation: hubGridDrift 18s linear infinite alternate;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Stats strip
+   -------------------------------------------------------------------------- */
+.hub-stats {
+  padding-block: var(--spacing-2xl);
+  background-color: var(--surface-brand);
+  background-image: var(--page-grid-pattern-strong);
+  background-size: 40px 40px;
+  color: var(--color-on-brand);
+}
+
+.hub-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: 0;
+  border-left: 1px solid var(--footer-border);
+}
+
+.hub-stats__item {
+  display: flex;
+  flex-direction: column-reverse; /* DOM: label then value; visual: value over label */
+  padding: var(--spacing-md) var(--spacing-md);
+  padding-inline: var(--spacing-md);
+  border-right: 1px solid var(--footer-border);
+}
+
+.hub-stats__label {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-stats__note {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-stats__value {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 0 0.15em;
+  margin: 0 0 var(--spacing-sm);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--color-on-brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.hub-stats__suffix {
+  font-family: var(--font-body);
+  font-size: 0.4em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-stats__squares {
+  display: inline-grid;
+  grid-template-columns: repeat(5, 18px);
+  gap: 4px;
+}
+
+.hub-stats__squares i {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-on-brand-soft);
+  transition: background-color 240ms linear, border-color 240ms linear;
+}
+
+.hub-stats__squares i.is-on {
+  background: var(--hub-gold);
+  border-color: var(--hub-gold);
+}
+
+.hub-stats__source {
+  margin: var(--spacing-lg) 0 0;
+  font-size: 0.8125rem;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-stats__source a {
+  color: var(--color-on-brand);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 1199px) {
+  .hub-stats__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .hub-stats__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hub-stats__item {
+    padding: var(--spacing-md);
+  }
+
+  .hub-stats__value {
+    font-size: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Community cards
+   -------------------------------------------------------------------------- */
+.hub-section-head {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.hub-section-head__desc {
+  margin: 0;
+  max-width: 620px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.hub-section-head__action {
+  margin-top: var(--spacing-lg);
+}
+
+.hub-communities {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--hub-grid-gap);
+}
+
+/* Card accent pair: the active colour per mode is resolved here, not in the component's scoped
+   style — Vue's scoped compiler turns `:global(html[data-color-mode='dark']) .hub-card` into
+   `html[data-color-mode='dark']` (the descendant part is dropped), which left every card on
+   its light accent in dark mode (a navy hover bar on the navy Trent 105 card). */
+.hub-card {
+  --c-accent: var(--c-light, var(--hub-gold));
+  --c-accent-alt: var(--c-alt-light, var(--hub-gold));
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas:
+    'mark head'
+    'tagline tagline'
+    'tags tags'
+    'cta cta';
+  column-gap: var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
+  background: var(--color-bg-alt);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+html[data-color-mode='dark'] .hub-card {
+  --c-accent: var(--c-dark, var(--hub-gold));
+  --c-accent-alt: var(--c-alt-dark, var(--hub-gold));
+}
+
+/* 6 px two-tone accent bar along the top edge; scaled to 0 until hover/focus */
+.hub-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--c-accent) 0 72%, var(--c-accent-alt) 72% 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--hub-ease-out);
+}
+
+.hub-card:hover,
+.hub-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--hub-border-strong);
+}
+
+.hub-card:hover::before,
+.hub-card:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.hub-card__mark {
+  grid-area: mark;
+}
+
+.hub-card__head {
+  grid-area: head;
+  min-width: 0;
+}
+
+.hub-card__eyebrow {
+  display: block;
+  margin: 4px 0 var(--spacing-xs);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.hub-card__name {
+  margin: 0 0 var(--spacing-xs);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+
+.hub-card__name-other {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+.hub-card__tagline {
+  grid-area: tagline;
+  margin: var(--spacing-lg) 0 var(--spacing-md);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.hub-card__tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-lg);
+}
+
+.hub-card__tag {
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  border: 1px solid var(--color-border);
+  background: var(--hub-surface-tint);
+  color: var(--color-text-muted);
+}
+
+.hub-card__cta {
+  grid-area: cta;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+}
+
+.hub-card__cta-arrow {
+  width: 8px;
+  height: 8px;
+  margin-left: 2px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform var(--transition-fast);
+}
+
+.hub-card:hover .hub-card__cta-arrow,
+.hub-card:focus-visible .hub-card__cta-arrow {
+  transform: translateX(4px) rotate(45deg);
+}
+
+.hub-card__host {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+/* 72 × 72 mark tile: a real logo (AIM, CPU) or a typographic monogram. */
+.hub-mark {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  background: var(--mark-bg, var(--surface-brand));
+  color: var(--mark-fg, #ffffff);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.hub-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hub-mark--frame::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 2px solid var(--mark-frame, #00d9ff);
+  pointer-events: none;
+}
+
+.hub-mark--corner::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--mark-corner, #00d9ff);
+}
+
+html[data-color-mode='dark'] .hub-mark--logo {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+}
+
+@media (max-width: 900px) {
+  .hub-communities {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-card {
+    padding: var(--spacing-lg);
+    column-gap: var(--spacing-md);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. About UNNC (two columns), facts, Life tiles
+   -------------------------------------------------------------------------- */
+.hub-two-col {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.hub-two-col__media {
+  position: relative;
+  margin: 0;
+}
+
+.hub-two-col__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: var(--surface-brand);
+}
+
+/* castle-square device: a gold square outline overlapping the top-left corner */
+.hub-two-col__media::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  width: 64px;
+  height: 64px;
+  border: 3px solid var(--hub-gold);
+  pointer-events: none;
+}
+
+.hub-two-col__media figcaption {
+  margin-top: var(--spacing-sm);
+}
+
+.hub-two-col__text p {
+  margin: 0 0 var(--spacing-lg);
+}
+
+.hub-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+  margin: var(--spacing-xl) 0 0;
+}
+
+.hub-facts + .hub-source {
+  margin-top: var(--spacing-xl);
+}
+
+.hub-facts > div {
+  padding-top: var(--spacing-md);
+  border-top: 3px solid var(--hub-gold);
+}
+
+.hub-facts dt {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-primary);
+}
+
+.hub-facts dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.hub-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--hub-grid-gap);
+}
+
+.hub-tile {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.hub-tile__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface-brand); /* placeholder while the lazy photo loads */
+}
+
+.hub-tile__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hub-tile__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+}
+
+.hub-tile__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+
+.hub-tile__title::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--hub-gold);
+}
+
+.hub-tile__text {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 900px) {
+  .hub-two-col,
+  .hub-tiles {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Latest news + closing CTA band
+   -------------------------------------------------------------------------- */
+.hub-news-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--hub-grid-gap);
+  margin-bottom: var(--spacing-xl);
+}
+
+@media (min-width: 1200px) {
+  .hub-news-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.hub-cta {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--hub-section-y);
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+}
+
+/* castle-square device, half-cropped at the top-right corner */
+.hub-cta::after {
+  content: '';
+  position: absolute;
+  top: -130px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  border: 3px solid var(--hub-gold);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.hub-cta .hub-title {
+  margin: 0 0 var(--spacing-md);
+  color: var(--color-on-brand);
+}
+
+.hub-cta p {
+  margin: 0 0 var(--spacing-xl);
+  max-width: 36em;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-cta__actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+}
+
+@media (max-width: 900px) {
+  .hub-cta::after {
+    top: -200px;
+    right: -120px;
+    width: 200px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-cta::after {
+    display: none; /* the device would cross the heading at phone widths */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. Footer (components/AppFooter.vue override)
+   -------------------------------------------------------------------------- */
+.hub-footer {
+  padding: var(--spacing-3xl) 0 var(--spacing-lg);
+  background: var(--surface-brand);
+  color: var(--color-on-brand);
+  border-top: 1px solid var(--footer-border);
+}
+
+.hub-footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--spacing-2xl);
+}
+
+.hub-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.hub-footer__logo-text {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hub-footer__logo-sub {
+  margin-top: calc(var(--spacing-xs) * -1);
+  font-size: 0.875rem;
+  color: var(--color-on-brand-muted);
+}
+
+.hub-footer__heading {
+  margin: 0 0 var(--spacing-md);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--hub-gold);
+}
+
+.hub-footer__nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.hub-footer__link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9375rem;
+  color: var(--footer-link);
+  text-decoration: none;
+}
+
+.hub-footer__link:hover {
+  color: var(--color-on-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hub-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--spacing-sm) var(--spacing-lg);
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--footer-border);
+  font-size: 0.8125rem;
+  color: var(--footer-link-muted);
+}
+
+.hub-footer__bottom p {
+  margin: 0;
+}
+
+.hub-footer__bottom a {
+  color: var(--footer-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .hub-footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-footer__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Keyframes + reduced motion
+   -------------------------------------------------------------------------- */
+@keyframes hubReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hubRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hubGridDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-40px, 40px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; /* the layer sets smooth scrolling */
+  }
+
+  html.js .hub-reveal--pending {
+    opacity: 1;
+    animation: none;
+  }
+
+  .hub-hero__grid {
+    animation: none;
+  }
+
+  .hub-card:hover,
+  .hub-card:focus-visible,
+  body .news-card.news-card:hover {
+    transform: none;
+  }
+
+  /* arrows keep pointing, they just no longer slide */
+  .hub-card:hover .hub-card__cta-arrow,
+  .hub-card:focus-visible .hub-card__cta-arrow,
+  .hub-link:hover::after {
+    transform: rotate(45deg);
+  }
+
+  .hub-stats__squares i {
+    transition: none;
+  }
+}
