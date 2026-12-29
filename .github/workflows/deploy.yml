@@ -4,21 +4,21 @@ on:
   push:
     branches: [main]
     paths:
-      - 'src/**'              # Content, translations, public assets
-      - 'pages/**'            # Home, About, news article pages
-      - 'components/**'       # Hub components + footer override
-      - 'composables/**'      # Asset URLs, reveal observer, colour mode
-      - 'layouts/**'          # (none yet — a layout override must deploy)
-      - 'plugins/**'          # Icons, head fix-ups
-      - 'middleware/**'       # Hidden-section guard
-      - 'styles/**'           # Tokens + theme
-      - 'nuxt.config.ts'     # Nuxt configuration
-      - 'package.json'        # Package configuration
-      - 'pnpm-lock.yaml'      # Lock file
-      - 'pnpm-workspace.yaml' # pnpm build settings
-      - 'tsconfig.json'      # TypeScript configuration
-      - 'app.config.ts'      # App configuration (community list)
-      - '.github/workflows/deploy.yml' # Workflow file itself
+      - "src/**" # Content, translations, public assets
+      - "pages/**" # Home, About, news article pages
+      - "components/**" # Hub components + footer override
+      - "composables/**" # Asset URLs, reveal observer, colour mode
+      - "layouts/**" # (none yet — a layout override must deploy)
+      - "plugins/**" # Icons, head fix-ups
+      - "middleware/**" # Hidden-section guard
+      - "styles/**" # Tokens + theme
+      - "nuxt.config.ts" # Nuxt configuration
+      - "package.json" # Package configuration
+      - "pnpm-lock.yaml" # Lock file
+      - "pnpm-workspace.yaml" # pnpm build settings
+      - "tsconfig.json" # TypeScript configuration
+      - "app.config.ts" # App configuration (community list)
+      - ".github/workflows/deploy.yml" # Workflow file itself
   workflow_dispatch:
 
 # Sets permissions of GITHUB_TOKEN to allow deployment to GitHub Pages
@@ -42,8 +42,7 @@ jobs:
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
-        with:
-          version: 10
+        # pnpm version comes from package.json ("packageManager").
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -53,6 +52,11 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: |
+          pnpm exec prettier --check .
+          pnpm exec eslint .
 
       - name: Compute base URL from repository name
         id: base_url

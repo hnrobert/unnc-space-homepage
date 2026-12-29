@@ -8,27 +8,34 @@
  *     `/images/logo.png` favicon 404s under the GitHub Pages subpath.
  * Runs on the server (SSR / prerender) and on the client.
  */
-import { injectHead } from '#app/composables/head'
+import { injectHead } from "#app/composables/head";
 
-const FONT_LINK = /^https:\/\/fonts\.g(oogleapis|static)\.com/
+const FONT_LINK = /^https:\/\/fonts\.g(oogleapis|static)\.com/;
 
 export default defineNuxtPlugin((nuxtApp) => {
-  const base = nuxtApp.$config.app.baseURL || '/'
-  const prefix = base.endsWith('/') ? base : `${base}/`
-  const head = injectHead(nuxtApp)
+  const base = nuxtApp.$config.app.baseURL || "/";
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  const head = injectHead(nuxtApp);
 
-  head.hooks?.hook('tags:resolve', (ctx: { tags: Array<{ tag: string; props: Record<string, unknown> }> }) => {
-    ctx.tags = ctx.tags.filter((tag) => {
-      const href = tag.props.href
-      if (tag.tag !== 'link' || typeof href !== 'string') return true
-      if (FONT_LINK.test(href)) return false
-      // Nuxt's own asset links already carry the base; only the static
-      // app.head icon entries are root-relative.
-      const rel = tag.props.rel
-      if (typeof rel === 'string' && /\bicon\b/.test(rel) && href.startsWith('/')) {
-        tag.props.href = prefix + href.replace(/^\/+/, '')
-      }
-      return true
-    })
-  })
-})
+  head.hooks?.hook(
+    "tags:resolve",
+    (ctx: { tags: Array<{ tag: string; props: Record<string, unknown> }> }) => {
+      ctx.tags = ctx.tags.filter((tag) => {
+        const href = tag.props.href;
+        if (tag.tag !== "link" || typeof href !== "string") return true;
+        if (FONT_LINK.test(href)) return false;
+        // Nuxt's own asset links already carry the base; only the static
+        // app.head icon entries are root-relative.
+        const rel = tag.props.rel;
+        if (
+          typeof rel === "string" &&
+          /\bicon\b/.test(rel) &&
+          href.startsWith("/")
+        ) {
+          tag.props.href = prefix + href.replace(/^\/+/, "");
+        }
+        return true;
+      });
+    },
+  );
+});

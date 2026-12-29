@@ -6,12 +6,12 @@
 
 ## The communities
 
-| Community | Site | What it is |
-|---|---|---|
-| AIM Robotics | <https://aim.unnc.space> | UNNC's RoboMaster team, based in the Faculty of Science and Engineering's Innovation Lab |
-| Computer Psycho Union (CPU) · 宁波诺丁汉大学计算机爱好者协会 | <https://cpu.unnc.space> | Student-led computing society affiliated with the School of Computer Science |
-| Digital Port Technologies Lab · 数字港口技术实验室 (Trent 105) | <https://trent105.unnc.space> | Ningbo Key Laboratory · 宁波市重点实验室 |
-| Control System Lab · 控制系统实验室 (CSL) | <https://csl.unnc.space> | Research lab |
+| Community                                                      | Site                          | What it is                                                                               |
+| -------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------------------------------- |
+| AIM Robotics                                                   | <https://aim.unnc.space>      | UNNC's RoboMaster team, based in the Faculty of Science and Engineering's Innovation Lab |
+| Computer Psycho Union (CPU) · 宁波诺丁汉大学计算机爱好者协会   | <https://cpu.unnc.space>      | Student-led computing society affiliated with the School of Computer Science             |
+| Digital Port Technologies Lab · 数字港口技术实验室 (Trent 105) | <https://trent105.unnc.space> | Ningbo Key Laboratory · 宁波市重点实验室                                                 |
+| Control System Lab · 控制系统实验室 (CSL)                      | <https://csl.unnc.space>      | Research lab                                                                             |
 
 ## How the site is put together
 
@@ -72,16 +72,16 @@ The site extends the markuxt layer and keeps its header, language switcher, colo
 
 **Where to change a colour.** Every colour is a custom property in `styles/_theme.css`, declared twice: once in `:root` (light) and once under `html[data-color-mode='dark']` — the layer sets that attribute before first paint and it out-ranks `:root`, so a dark value is mandatory for anything that changes. Brand roles: `--color-primary` is Nottingham Blue `#10263B` (headings and ink — never black), `--color-bg` Portland Stone `#FAF6EF`, `--color-accent` Rebel's Gold `#DEB406` (decorative, or text on blue only — it is 1.97:1 on white), `--color-secondary` the deep teal `#176F6E` used for links, overlines and the active nav item. `--hub-*` tokens (`--hub-gold`, `--hub-surface-tint`, `--hub-border-strong`, `--hub-section-y`, `--hub-grid-gap`) are read only by hub components. Type, spacing, radii and transitions — the tokens that do not change with the mode — live in `styles/_tokens.css`; radii are 0–2 px on purpose (the brand's square device), and `--radius-full: 2px` is what makes the layer's pills square.
 
-**How layer components are restyled.** The layer's component CSS is scoped and can load *after* the theme, so every restyle of a layer component (header, language switcher, buttons, `NewsCard`, `SectionTitle`, the news pages) is prefixed with `body` to win on specificity — keep that prefix when editing them. The only files that replace layer files outright are `layouts/default.vue`, `pages/index.vue`, `pages/news/index.vue`, `pages/news/[...slug].vue`, `components/AppFooter.vue` and `components/content/ProseImg.vue` (each marked as an intentional override in a comment at the top); a file with a layer component's name silently replaces it everywhere, so new components are prefixed `Hub`. The layout override exists for one reason: the "Skip to content" link has to be the first element of the document, before the header, to be the first Tab stop — a skip link inside a page's markup renders inside `<main>`, after every header control.
+**How layer components are restyled.** The layer's component CSS is scoped and can load _after_ the theme, so every restyle of a layer component (header, language switcher, buttons, `NewsCard`, `SectionTitle`, the news pages) is prefixed with `body` to win on specificity — keep that prefix when editing them. The only files that replace layer files outright are `layouts/default.vue`, `pages/index.vue`, `pages/news/index.vue`, `pages/news/[...slug].vue`, `components/AppFooter.vue` and `components/content/ProseImg.vue` (each marked as an intentional override in a comment at the top); a file with a layer component's name silently replaces it everywhere, so new components are prefixed `Hub`. The layout override exists for one reason: the "Skip to content" link has to be the first element of the document, before the header, to be the first Tab stop — a skip link inside a page's markup renders inside `<main>`, after every header control.
 
 **Motion** is additive and only ever animates `transform` and `opacity`:
 
-- a body-end script in `nuxt.config.ts` marks the `.hub-reveal` elements that start *below* the viewport as pending (never under `prefers-reduced-motion`); they are hidden only under `html.js`, revealed by `composables/useHubReveal.ts` (one `IntersectionObserver`, staggered through `--i`), and un-hidden statically after four seconds if no page ever mounted — content can never stay invisible;
+- a body-end script in `nuxt.config.ts` marks the `.hub-reveal` elements that start _below_ the viewport as pending (never under `prefers-reduced-motion`); they are hidden only under `html.js`, revealed by `composables/useHubReveal.ts` (one `IntersectionObserver`, staggered through `--i`), and un-hidden statically after four seconds if no page ever mounted — content can never stay invisible;
 - the stats strip server-renders its **final** values and counts up once, when it scrolls into view (`HubStats.vue`); it rewinds only on the client and only once a frame has actually fired;
 - the hero photo parallaxes by at most 24 px (passive scroll listener → one transform write per frame) and the square-grid overlay drifts one tile per 18 s; both are off under reduced motion;
 - cards lift 4 px on hover/focus with the two-tone accent bar sweeping in — pure CSS, neutralised by the reduced-motion rules at the end of `_theme.css`.
 
-**Fonts.** Lora (latin subset, variable 400–700) is self-hosted from `src/public/fonts/` through a *relative* `@font-face` URL in `_tokens.css`, so Vite emits it next to the entry stylesheet under `_nuxt/` with a hashed name — base-path safe. `plugins/head-fixups.ts` removes the layer's Google Fonts `<link>`s (nothing on the site uses Fraunces or DM Sans, and a render-blocking request to `fonts.googleapis.com` is slow in mainland China) and prefixes the favicon hrefs with the base. Chinese text deliberately uses the system sans stack (PingFang SC / HarmonyOS Sans / Microsoft YaHei); Chinese headings break at punctuation only (`word-break: keep-all`).
+**Fonts.** Lora (latin subset, variable 400–700) is self-hosted from `src/public/fonts/` through a _relative_ `@font-face` URL in `_tokens.css`, so Vite emits it next to the entry stylesheet under `_nuxt/` with a hashed name — base-path safe. `plugins/head-fixups.ts` removes the layer's Google Fonts `<link>`s (nothing on the site uses Fraunces or DM Sans, and a render-blocking request to `fonts.googleapis.com` is slow in mainland China) and prefixes the favicon hrefs with the base. Chinese text deliberately uses the system sans stack (PingFang SC / HarmonyOS Sans / Microsoft YaHei); Chinese headings break at punctuation only (`word-break: keep-all`).
 
 **Screenshots.** Headless Chrome has three traps worth knowing when reviewing this site: it never lays a page out narrower than 500 px (`--window-size=390` gives `innerWidth = 500` and a cropped file — load the page in a 390 px same-origin `<iframe>` and crop instead); under its virtual clock a `?lang=` URL on an inner page never finishes hydrating (set the `i18n_locale` cookie instead, which is also the path a returning visitor takes); and its real-time mode does not finish loading images. The layer's language pill is styled by a 140 ms transition that starts on mount, so a capture taken in that window shows it half-coloured.
 
@@ -112,11 +112,11 @@ src/news/2026-04-03-30h-ai-hackathon.zh-CN.md   # Chinese
 
 ```yaml
 ---
-title: "UNNC hosts 30-Hour AI Hackathon"   # required
-date: "2026-04-03"                         # required — quote it; the index drops items whose date is not a string
-tags: ["CPU", "Hackathon", "AI"]           # optional — the card shows the first three
-description: "One-sentence card excerpt."  # optional
-source: "https://www.nottingham.edu.cn/…"  # the original article this summary is based on
+title: "UNNC hosts 30-Hour AI Hackathon" # required
+date: "2026-04-03" # required — quote it; the index drops items whose date is not a string
+tags: ["CPU", "Hackathon", "AI"] # optional — the card shows the first three
+description: "One-sentence card excerpt." # optional
+source: "https://www.nottingham.edu.cn/…" # the original article this summary is based on
 ---
 ```
 
@@ -144,24 +144,24 @@ Do not use the University's logo or coat of arms as a community mark; if a team 
 
 Downloaded from nottingham.edu.cn (never hot-linked), resized with sharp, and used here with credit for a non-commercial introduction. Credited as "Photo: University of Nottingham Ningbo China" / "图片：宁波诺丁汉大学" wherever they appear.
 
-| File | Shows | Source |
-|---|---|---|
-| `images/campus-sunset-aerial.jpg` | Campus at sunset (aerial) — home hero | [Homepage cover](https://www.nottingham.edu.cn/SiteElements/Images/2023-Revamp/Images/Homepage/Home-Traits-Cover-Desktop-1920x1080.jpeg) |
-| `images/campus-daylight-aerial.jpg` | Campus in daylight (aerial) — About UNNC | [About page](https://www.nottingham.edu.cn/en/About/images/homepage/UNNC-Campus-View-2000x1000.jpg) |
-| `images/students-discussion.jpg` | Students around a laptop — Life at UNNC | [Homepage banner](https://www.nottingham.edu.cn/image-library/Homepage-banner/2025-student-discussion-1920x1080.x3d247533.jpg) |
-| `images/aim-team-2024.jpg` | AIM Robotics team, RoboMaster 2024 — Life at UNNC | [UNNC news, 8 Oct 2024](https://www.nottingham.edu.cn/image-library/Department-News/Engineering/%E5%90%88%E7%85%A7.x0b841e4e.jpg) |
-| `images/ningbo-city.jpg` | Ningbo at night — Life at UNNC | [Study at UNNC](https://www.nottingham.edu.cn/image-library/study-new/ningbo-city-1000-666.jpg) |
-| `images/hackathon-2026-group.jpg` | 30H AI Hackathon group — news | [UNNC news, 3 Apr 2026](https://www.nottingham.edu.cn/image-library/Department-News/Engineering/hackathon/UNNC-hackathon-group-photo.x59c2c83f.jpg) |
-| `images/ggj-2026-ningbo.jpg` | Global Game Jam 2026 Ningbo — news | [UNNC news, 5 Feb 2026](https://www.nottingham.edu.cn/image-library/Department-News/Engineering/2026GGJ1.x43b99d43.jpg) |
+| File                                | Shows                                             | Source                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `images/campus-sunset-aerial.jpg`   | Campus at sunset (aerial) — home hero             | [Homepage cover](https://www.nottingham.edu.cn/SiteElements/Images/2023-Revamp/Images/Homepage/Home-Traits-Cover-Desktop-1920x1080.jpeg)            |
+| `images/campus-daylight-aerial.jpg` | Campus in daylight (aerial) — About UNNC          | [About page](https://www.nottingham.edu.cn/en/About/images/homepage/UNNC-Campus-View-2000x1000.jpg)                                                 |
+| `images/students-discussion.jpg`    | Students around a laptop — Life at UNNC           | [Homepage banner](https://www.nottingham.edu.cn/image-library/Homepage-banner/2025-student-discussion-1920x1080.x3d247533.jpg)                      |
+| `images/aim-team-2024.jpg`          | AIM Robotics team, RoboMaster 2024 — Life at UNNC | [UNNC news, 8 Oct 2024](https://www.nottingham.edu.cn/image-library/Department-News/Engineering/%E5%90%88%E7%85%A7.x0b841e4e.jpg)                   |
+| `images/ningbo-city.jpg`            | Ningbo at night — Life at UNNC                    | [Study at UNNC](https://www.nottingham.edu.cn/image-library/study-new/ningbo-city-1000-666.jpg)                                                     |
+| `images/hackathon-2026-group.jpg`   | 30H AI Hackathon group — news                     | [UNNC news, 3 Apr 2026](https://www.nottingham.edu.cn/image-library/Department-News/Engineering/hackathon/UNNC-hackathon-group-photo.x59c2c83f.jpg) |
+| `images/ggj-2026-ningbo.jpg`        | Global Game Jam 2026 Ningbo — news                | [UNNC news, 5 Feb 2026](https://www.nottingham.edu.cn/image-library/Department-News/Engineering/2026GGJ1.x43b99d43.jpg)                             |
 
 The photographs were resized with [sharp](https://sharp.pixelplumbing.com/) to at most 1600 px wide (JPEG, quality 74–78, mozjpeg), so every file stays under 300 KB.
 
 ### Community marks — owned by their teams
 
-| File | Source | Processing |
-|---|---|---|
-| `images/communities/aim-wordmark-light.png` | [`unnc-aim/aim-style-marp-template`](https://github.com/unnc-aim/aim-style-marp-template) `assets/logo.png` (white wordmark) | trimmed, 480 px wide, palette PNG — shown on a black tile |
-| `images/communities/cpu-mark.png` | [`CompPsyUnion/Decrypting`](https://github.com/CompPsyUnion/Decrypting) `assets/crossover-logo-transparent.png` | the CPU sticker is the left square of that CPU × AIM banner; cropped and resized to 256 × 256 |
+| File                                        | Source                                                                                                                       | Processing                                                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `images/communities/aim-wordmark-light.png` | [`unnc-aim/aim-style-marp-template`](https://github.com/unnc-aim/aim-style-marp-template) `assets/logo.png` (white wordmark) | trimmed, 480 px wide, palette PNG — shown on a black tile                                     |
+| `images/communities/cpu-mark.png`           | [`CompPsyUnion/Decrypting`](https://github.com/CompPsyUnion/Decrypting) `assets/crossover-logo-transparent.png`              | the CPU sticker is the left square of that CPU × AIM banner; cropped and resized to 256 × 256 |
 
 Trent 105 and CSL have no dedicated mark — their sites use the University's castle mark, which the hub must not use — so they get hub-made typographic monogram tiles (`T105`, `CSL`) rendered inline. Any team can supply a `logo: { light, dark }` pair later without code changes.
 
@@ -174,19 +174,19 @@ Trent 105 and CSL have no dedicated mark — their sites use the University's ca
 
 Every figure on the site comes from one of these pages (read 28 December 2026):
 
-| Fact | Source |
-|---|---|
-| Founded 2004; first Sino-foreign cooperative university; three faculties; 70+ countries | [Who we are](https://www.nottingham.edu.cn/en/about/who-we-are.aspx) |
-| QS #97; QS Stars (5 stars in nine categories); ESI top 1% | [Facts and accreditations](https://www.nottingham.edu.cn/en/about/facts-and-accreditations.aspx) |
-| 10,000+ students; 160 exchange partners in 40 countries; 9 in 10 graduates | [Homepage](https://www.nottingham.edu.cn/en) · [2024/25 Careers and Employability Report](https://www.nottingham.edu.cn/en/careers/2025-careers-report.aspx) |
-| 78 societies and clubs; 20 student organisations | [University life](https://www.nottingham.edu.cn/en/university-life/home.aspx) |
-| 76 labs across almost 7,000 m²; English-medium teaching | [Faculty of Science and Engineering — About](https://www.nottingham.edu.cn/en/science-engineering/about/home.aspx) |
-| Ningbo: eight million people, 7,000 years of history, two hours from Shanghai | [Life in Ningbo](https://www.nottingham.edu.cn/en/university-life/life-in-ningbo.aspx) |
-| News: AIM at RoboMaster 2024 | [UNNC news, 8 Oct 2024](https://www.nottingham.edu.cn/en/university-life/news/article.aspx?id=eb6bda17-ad8d-462d-97d5-4a9b49f8f2f8&language=en-GB) |
-| News: 30-Hour AI Hackathon | [UNNC news, 3 Apr 2026](https://www.nottingham.edu.cn/en/science-engineering/news/article.aspx?id=a80aaa0e-0d11-4298-9275-d8256b2778cc&language=en-GB) |
-| News: Global Game Jam 2026 Ningbo (Chinese) | [UNNC news, 5 Feb 2026](https://www.nottingham.edu.cn/cn/science-engineering/news/article.aspx?id=ab74599e-5196-4c43-b8b2-b27d7946f754&language=zh) |
-| News: Hello Festival 2026 (Chinese) | [Event page](https://www.nottingham.edu.cn/cn/Department-of-Campus-Life/Student-engagement/Hello-Festival-2026/Event.aspx?id=29af7762-22bb-42ef-8ef3-426df9babb72&language=zh) |
-| Colours, type and the square device | [University brand guidelines (PDF)](https://www.nottingham.edu.cn/en/brand/documents/nottingham-brand-book-en-240313.pdf) |
+| Fact                                                                                    | Source                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Founded 2004; first Sino-foreign cooperative university; three faculties; 70+ countries | [Who we are](https://www.nottingham.edu.cn/en/about/who-we-are.aspx)                                                                                                           |
+| QS #97; QS Stars (5 stars in nine categories); ESI top 1%                               | [Facts and accreditations](https://www.nottingham.edu.cn/en/about/facts-and-accreditations.aspx)                                                                               |
+| 10,000+ students; 160 exchange partners in 40 countries; 9 in 10 graduates              | [Homepage](https://www.nottingham.edu.cn/en) · [2024/25 Careers and Employability Report](https://www.nottingham.edu.cn/en/careers/2025-careers-report.aspx)                   |
+| 78 societies and clubs; 20 student organisations                                        | [University life](https://www.nottingham.edu.cn/en/university-life/home.aspx)                                                                                                  |
+| 76 labs across almost 7,000 m²; English-medium teaching                                 | [Faculty of Science and Engineering — About](https://www.nottingham.edu.cn/en/science-engineering/about/home.aspx)                                                             |
+| Ningbo: eight million people, 7,000 years of history, two hours from Shanghai           | [Life in Ningbo](https://www.nottingham.edu.cn/en/university-life/life-in-ningbo.aspx)                                                                                         |
+| News: AIM at RoboMaster 2024                                                            | [UNNC news, 8 Oct 2024](https://www.nottingham.edu.cn/en/university-life/news/article.aspx?id=eb6bda17-ad8d-462d-97d5-4a9b49f8f2f8&language=en-GB)                             |
+| News: 30-Hour AI Hackathon                                                              | [UNNC news, 3 Apr 2026](https://www.nottingham.edu.cn/en/science-engineering/news/article.aspx?id=a80aaa0e-0d11-4298-9275-d8256b2778cc&language=en-GB)                         |
+| News: Global Game Jam 2026 Ningbo (Chinese)                                             | [UNNC news, 5 Feb 2026](https://www.nottingham.edu.cn/cn/science-engineering/news/article.aspx?id=ab74599e-5196-4c43-b8b2-b27d7946f754&language=zh)                            |
+| News: Hello Festival 2026 (Chinese)                                                     | [Event page](https://www.nottingham.edu.cn/cn/Department-of-Campus-Life/Student-engagement/Hello-Festival-2026/Event.aspx?id=29af7762-22bb-42ef-8ef3-426df9babb72&language=zh) |
+| Colours, type and the square device                                                     | [University brand guidelines (PDF)](https://www.nottingham.edu.cn/en/brand/documents/nottingham-brand-book-en-240313.pdf)                                                      |
 
 "University of Nottingham Ningbo China", "宁波诺丁汉大学" and "UNNC" are the University's names; RoboMaster is a competition organised by DJI. They are used here only to refer to their owners.
 

@@ -34,11 +34,11 @@ Each article is one Markdown file per language in `src/news/`, named `<YYYY-MM-D
 
 ```yaml
 ---
-title: "UNNC hosts 30-Hour AI Hackathon"   # required
-date: "2026-04-03"                         # required — quote it; the index drops items whose date is not a string
-tags: ["CPU", "Hackathon", "AI"]           # optional — the card shows the first three
-description: "One-sentence card excerpt."  # optional
-source: "https://www.nottingham.edu.cn/…"  # the official article this summary is based on
+title: "UNNC hosts 30-Hour AI Hackathon" # required
+date: "2026-04-03" # required — quote it; the index drops items whose date is not a string
+tags: ["CPU", "Hackathon", "AI"] # optional — the card shows the first three
+description: "One-sentence card excerpt." # optional
+source: "https://www.nottingham.edu.cn/…" # the official article this summary is based on
 ---
 ```
 

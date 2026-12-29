@@ -3,7 +3,7 @@
     <!-- Back Button -->
     <div class="container">
       <NuxtLink to="/news" class="back-link">
-        {{ t('news.backTo') }}
+        {{ t("news.backTo") }}
       </NuxtLink>
     </div>
 
@@ -33,7 +33,7 @@
     <div class="section" v-if="news && relatedNews.length > 0">
       <div class="container">
         <!-- h2, not the layer's h3: it follows the article's h1 and precedes the card h3s -->
-        <h2 class="related-news__title">{{ t('news.related') }}</h2>
+        <h2 class="related-news__title">{{ t("news.related") }}</h2>
         <div class="related-news__grid">
           <NewsCard
             v-for="item in relatedNews"
@@ -48,10 +48,18 @@
     <div v-if="!news" class="not-found-page">
       <div class="container">
         <div class="not-found">
-          <Help class="icon-inline" theme="outline" :size="80" fill="var(--color-accent)" :stroke-width="3" />
-          <h1>{{ t('news.notFound') }}</h1>
-          <p>{{ t('news.notFoundDesc') }}</p>
-          <NuxtLink to="/news" class="btn btn-primary">{{ t('news.browseAll') }}</NuxtLink>
+          <Help
+            class="icon-inline"
+            theme="outline"
+            :size="80"
+            fill="var(--color-accent)"
+            :stroke-width="3"
+          />
+          <h1>{{ t("news.notFound") }}</h1>
+          <p>{{ t("news.notFoundDesc") }}</p>
+          <NuxtLink to="/news" class="btn btn-primary">{{
+            t("news.browseAll")
+          }}</NuxtLink>
         </div>
       </div>
     </div>
@@ -67,69 +75,91 @@
 // 2. the "Related news" heading is an h2 (the layer's h3 skipped a level under
 //    the article's h1).
 // Everything else mirrors the layer file — re-sync it when the layer page changes.
-import Help from '@icon-park/vue-next/es/icons/Help'
+import Help from "@icon-park/vue-next/es/icons/Help";
 
-const { t } = useI18n()
-const { $i18n } = useNuxtApp()
-const route = useRoute()
-const defaultLocale = useDefaultLocale()
-const localeOrder = useLocaleOrder()
-const locale = computed(() => (route.query.lang as string) || ($i18n as any)?.locale?.value || 'en')
+const { t } = useI18n();
+const { $i18n } = useNuxtApp();
+const route = useRoute();
+const defaultLocale = useDefaultLocale();
+const localeOrder = useLocaleOrder();
+const locale = computed(
+  () => (route.query.lang as string) || ($i18n as any)?.locale?.value || "en",
+);
 
 // Compute slug to support catch-all route [...slug] (array or string)
 const slug = computed(() => {
-  const slugParam = route.params.slug
-  return Array.isArray(slugParam) ? slugParam.join('/') : slugParam
-})
+  const slugParam = route.params.slug;
+  return Array.isArray(slugParam) ? slugParam.join("/") : slugParam;
+});
 
 // Fetch current news post (watch slug for navigation)
-const { data: news } = await useAsyncData(() => `news-${slug.value}-${locale.value}`, async () => {
-  try {
-    const fullPath = `/news/${slug.value}`
-    return await findOneContentDoc(fullPath, locale.value, defaultLocale)
-  } catch (e) {
-    console.error('Error fetching news:', e)
-    return null
-  }
-}, { watch: [slug, locale] })
+const { data: news } = await useAsyncData(
+  () => `news-${slug.value}-${locale.value}`,
+  async () => {
+    try {
+      const fullPath = `/news/${slug.value}`;
+      return await findOneContentDoc(fullPath, locale.value, defaultLocale);
+    } catch (e) {
+      console.error("Error fetching news:", e);
+      return null;
+    }
+  },
+  { watch: [slug, locale] },
+);
 
 // Provide content ID for ProseImg/ProseVideo to resolve relative asset paths
-provide('contentId', computed(() => news.value?._id || ''))
+provide(
+  "contentId",
+  computed(() => news.value?._id || ""),
+);
 
 // Related news: locale-merged, then the current article is dropped.
-const { data: allNews } = await useAsyncData(`news-related-${locale.value}`, async () => {
-  const docs = await queryContent('/news')
-    .where({ _hidden: { $ne: true } })
-    .sort({ date: -1 })
-    .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, locale.value, defaultLocale, localeOrder.value)
-}, { watch: [locale] })
+const { data: allNews } = await useAsyncData(
+  `news-related-${locale.value}`,
+  async () => {
+    const docs = await queryContent("/news")
+      .where({ _hidden: { $ne: true } })
+      .sort({ date: -1 })
+      .where({ _extension: "md" })
+      .find();
+    return mergeByPath(docs, locale.value, defaultLocale, localeOrder.value);
+  },
+  { watch: [locale] },
+);
 
 const relatedNews = computed(() => {
-  if (!allNews.value || !news.value) return []
-  const currentPath = news.value._path
+  if (!allNews.value || !news.value) return [];
+  const currentPath = news.value._path;
   return allNews.value
-    .filter(item => item._path !== currentPath && typeof item.date === 'string')
-    .slice(0, 3)
-})
+    .filter(
+      (item) => item._path !== currentPath && typeof item.date === "string",
+    )
+    .slice(0, 3);
+});
 
 const formattedDate = computed(() => {
-  if (!news.value?.date) return ''
-  const date = new Date(news.value.date)
-  return date.toLocaleDateString(locale.value === 'zh-CN' ? 'zh-CN' : 'en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-})
+  if (!news.value?.date) return "";
+  const date = new Date(news.value.date);
+  return date.toLocaleDateString(locale.value === "zh-CN" ? "zh-CN" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+});
 
 // SEO
 useHead({
-  title: computed(() => news.value ? news.value.title : 'News Post Not Found'),
+  title: computed(() =>
+    news.value ? news.value.title : "News Post Not Found",
+  ),
   meta: computed(() => [
-    { name: 'description', content: news.value?.description || `News post from ${t('site.shortName')}.` }
-  ])
-})
+    {
+      name: "description",
+      content:
+        news.value?.description || `News post from ${t("site.shortName")}.`,
+    },
+  ]),
+});
 </script>
 
 <style scoped>
@@ -273,7 +303,11 @@ useHead({
   font-size: 3rem;
   font-weight: 800;
   color: var(--color-accent);
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-accent) 0%,
+    var(--color-secondary) 100%
+  );
   border-radius: var(--radius-xl);
 }
 

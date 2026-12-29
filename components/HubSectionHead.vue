@@ -11,8 +11,8 @@
 
 <script setup lang="ts">
 defineProps<{
-  overline: string
-  title: string
-  description?: string
-}>()
+  overline: string;
+  title: string;
+  description?: string;
+}>();
 </script>

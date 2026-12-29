@@ -1,16 +1,16 @@
 <template>
   <p class="hub-disclaimer" :class="{ 'hub-disclaimer--page': !onBrand }">
-    <strong>{{ t('footer.disclaimerTitle') }}</strong>
-    {{ t('footer.disclaimer') }}
+    <strong>{{ t("footer.disclaimerTitle") }}</strong>
+    {{ t("footer.disclaimer") }}
   </p>
 </template>
 
 <script setup lang="ts">
 // The permanent disclaimer. `onBrand` (default) sits on the blue footer band;
 // `:on-brand="false"` restyles it for a light page surface (About page).
-withDefaults(defineProps<{ onBrand?: boolean }>(), { onBrand: true })
+withDefaults(defineProps<{ onBrand?: boolean }>(), { onBrand: true });
 
-const { t } = useI18n()
+const { t } = useI18n();
 </script>
 
 <style scoped>

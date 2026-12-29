@@ -8,7 +8,7 @@
         :height="height"
         loading="lazy"
         decoding="async"
-      >
+      />
     </div>
     <div class="hub-tile__body">
       <h3 class="hub-tile__title">{{ label }}</h3>
@@ -20,13 +20,13 @@
 <script setup lang="ts">
 defineProps<{
   /** Public path without the base, e.g. '/images/x.jpg'. */
-  src: string
-  width: number
-  height: number
-  alt: string
-  label: string
-  text: string
-}>()
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  label: string;
+  text: string;
+}>();
 
-const asset = usePublicAsset()
+const asset = usePublicAsset();
 </script>

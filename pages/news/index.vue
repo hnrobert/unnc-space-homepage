@@ -6,9 +6,9 @@
              but the page title is an <h1> (the layer renders its SectionTitle as an <h2>, so the
              listing had no h1 at all). Re-sync the script when the layer page changes. -->
         <div class="hub-section-head">
-          <span class="hub-overline">{{ t('news.overline') }}</span>
-          <h1 class="hub-title">{{ t('news.title') }}</h1>
-          <p class="hub-section-head__desc">{{ t('news.description') }}</p>
+          <span class="hub-overline">{{ t("news.overline") }}</span>
+          <h1 class="hub-title">{{ t("news.title") }}</h1>
+          <p class="hub-section-head__desc">{{ t("news.description") }}</p>
         </div>
 
         <div class="news-list" v-if="safeNewsItems.length > 0">
@@ -21,8 +21,8 @@
 
         <div class="news-empty" v-else>
           <div class="news-empty__icon" aria-hidden="true">📰</div>
-          <h2>{{ t('news.noNews') }}</h2>
-          <p>{{ t('news.checkBack') }}</p>
+          <h2>{{ t("news.noNews") }}</h2>
+          <p>{{ t("news.checkBack") }}</p>
         </div>
       </div>
     </div>
@@ -31,38 +31,46 @@
 
 <script setup lang="ts">
 interface NewsItem {
-  title: string
-  date: string
-  description?: string
-  tags?: string[]
-  _path: string
+  title: string;
+  date: string;
+  description?: string;
+  tags?: string[];
+  _path: string;
 }
 
-const { t } = useI18n()
+const { t } = useI18n();
 
 // Fetch all news (locale-merged, as the layer does)
-const _locale = useActiveLocale()
-const _defaultLocale = useDefaultLocale()
-const _localeOrder = useLocaleOrder()
-const { data: newsItems } = await useAsyncData(`news-${_locale.value}`, async () => {
-  const docs = await queryContent('/news')
-    .where({ _hidden: { $ne: true } })
-    .sort({ date: -1 })
-    .where({ _extension: 'md' }).find()
-  return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value)
-}, { watch: [_locale] })
+const _locale = useActiveLocale();
+const _defaultLocale = useDefaultLocale();
+const _localeOrder = useLocaleOrder();
+const { data: newsItems } = await useAsyncData(
+  `news-${_locale.value}`,
+  async () => {
+    const docs = await queryContent("/news")
+      .where({ _hidden: { $ne: true } })
+      .sort({ date: -1 })
+      .where({ _extension: "md" })
+      .find();
+    return mergeByPath(docs, _locale.value, _defaultLocale, _localeOrder.value);
+  },
+  { watch: [_locale] },
+);
 
-const safeNewsItems = computed(() =>
-  (newsItems.value ?? []).filter((item: any) => typeof item.date === 'string') as unknown as NewsItem[]
-)
+const safeNewsItems = computed(
+  () =>
+    (newsItems.value ?? []).filter(
+      (item: any) => typeof item.date === "string",
+    ) as unknown as NewsItem[],
+);
 
 // Reactive, so the title follows a client-side language switch.
-useHead(computed(() => ({
-  title: t('news.pageTitle'),
-  meta: [
-    { name: 'description', content: t('news.pageDescription') }
-  ]
-})))
+useHead(
+  computed(() => ({
+    title: t("news.pageTitle"),
+    meta: [{ name: "description", content: t("news.pageDescription") }],
+  })),
+);
 </script>
 
 <style scoped>

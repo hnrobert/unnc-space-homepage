@@ -70,7 +70,8 @@
      4.67:1 / 5.16:1 over the worst case. */
   --header-bg: rgb(250 246 239 / 0.97);
   --header-bg-strong: rgb(250 246 239 / 0.98);
-  --header-shadow: 0 1px 0 rgb(16 38 59 / 0.08), 0 8px 24px rgb(16 38 59 / 0.06);
+  --header-shadow:
+    0 1px 0 rgb(16 38 59 / 0.08), 0 8px 24px rgb(16 38 59 / 0.06);
   --nav-hover-bg: rgb(16 38 59 / 0.06);
 
   --accent-soft: rgb(222 180 6 / 0.16);
@@ -78,7 +79,9 @@
   --accent-shadow-soft: 0 4px 12px rgb(16 38 59 / 0.16);
   --control-shadow: 0 1px 2px rgb(16 38 59 / 0.08);
 
-  --carousel-dot: rgb(255 255 255 / 0.5); /* hero overridden; kept for completeness */
+  --carousel-dot: rgb(
+    255 255 255 / 0.5
+  ); /* hero overridden; kept for completeness */
   --carousel-dot-hover: rgb(255 255 255 / 0.8);
   --carousel-progress-track: rgb(255 255 255 / 0.2);
 
@@ -124,7 +127,7 @@
 /* --------------------------------------------------------------------------
    2. Dark tokens — only what changes; everything else inherits from :root
    -------------------------------------------------------------------------- */
-html[data-color-mode='dark'] {
+html[data-color-mode="dark"] {
   --color-primary: #f4f0e8; /* headings: warm off-white */
   --color-primary-light: #b7c7d6;
   --color-secondary: #4fc4c0; /* links: Trent Turquoise lifted */
@@ -162,7 +165,9 @@ html[data-color-mode='dark'] {
   --page-grid-color: rgb(244 240 232 / 0.04);
   --page-grid-color-strong: rgb(244 240 232 / 0.07);
 
-  --header-bg: rgb(12 27 44 / 0.9); /* 0.82 let a bright hero sky lift the veil to 4.65:1 for muted text */
+  --header-bg: rgb(
+    12 27 44 / 0.9
+  ); /* 0.82 let a bright hero sky lift the veil to 4.65:1 for muted text */
   --header-bg-strong: rgb(12 27 44 / 0.96);
   --header-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 8px 24px rgb(0 0 0 / 0.3);
   --nav-hover-bg: rgb(244 240 232 / 0.08);
@@ -218,7 +223,9 @@ body {
 }
 
 a:hover {
-  color: var(--color-secondary); /* the layer's a:hover is gold = 1.97:1 on white */
+  color: var(
+    --color-secondary
+  ); /* the layer's a:hover is gold = 1.97:1 on white */
 }
 
 ::selection {
@@ -226,7 +233,7 @@ a:hover {
   color: var(--color-primary);
 }
 
-html[data-color-mode='dark'] ::selection {
+html[data-color-mode="dark"] ::selection {
   color: #f4f0e8;
 }
 
@@ -237,13 +244,13 @@ h4 {
   letter-spacing: -0.01em; /* neutralises the layer's h1 -0.02em / 800 pairing */
 }
 
-html[lang='zh-CN'] body {
+html[lang="zh-CN"] body {
   line-height: 1.75; /* CJK body copy breathes more */
 }
 
-html[lang='zh-CN'] h1,
-html[lang='zh-CN'] h2,
-html[lang='zh-CN'] h3 {
+html[lang="zh-CN"] h1,
+html[lang="zh-CN"] h2,
+html[lang="zh-CN"] h3 {
   letter-spacing: 0;
   line-height: 1.25;
 }
@@ -251,19 +258,19 @@ html[lang='zh-CN'] h3 {
 /* Chinese headings break at punctuation only, never inside a phrase such as
    四个|学生社区 (keep-all); overflow-wrap is the safety valve for narrow
    columns. Applied to headings and short labels, not to running copy. */
-html[lang='zh-CN'] h1,
-html[lang='zh-CN'] h2,
-html[lang='zh-CN'] h3,
-html[lang='zh-CN'] .hub-card__name,
-html[lang='zh-CN'] .hub-card__name-other,
-html[lang='zh-CN'] .hub-card__eyebrow,
-html[lang='zh-CN'] .hub-tile__title,
-html[lang='zh-CN'] .hub-stats__label,
-html[lang='zh-CN'] .hub-facts dt,
-html[lang='zh-CN'] .hub-facts dd,
-html[lang='zh-CN'] body .news-card .news-card__title,
-html[lang='zh-CN'] body .section-title .section-title__title,
-html[lang='zh-CN'] body .news-post-page .news-post__title {
+html[lang="zh-CN"] h1,
+html[lang="zh-CN"] h2,
+html[lang="zh-CN"] h3,
+html[lang="zh-CN"] .hub-card__name,
+html[lang="zh-CN"] .hub-card__name-other,
+html[lang="zh-CN"] .hub-card__eyebrow,
+html[lang="zh-CN"] .hub-tile__title,
+html[lang="zh-CN"] .hub-stats__label,
+html[lang="zh-CN"] .hub-facts dt,
+html[lang="zh-CN"] .hub-facts dd,
+html[lang="zh-CN"] body .news-card .news-card__title,
+html[lang="zh-CN"] body .section-title .section-title__title,
+html[lang="zh-CN"] body .news-post-page .news-post__title {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -347,12 +354,12 @@ body .header .header__mobile-nav {
 
 /* vue-router treats /#communities as the home route, so that link also gets
    .router-link-active on the home page — keep it neutral in the mobile menu. */
-body .header .header__mobile-link[href*='#'] {
+body .header .header__mobile-link[href*="#"] {
   background: transparent;
   color: var(--color-text);
 }
 
-body .header .header__mobile-link[href*='#']:hover {
+body .header .header__mobile-link[href*="#"]:hover {
   background: var(--nav-hover-bg);
   color: var(--color-secondary);
 }
@@ -656,7 +663,7 @@ body table:has(thead) {
 }
 
 .hub-overline::before {
-  content: '';
+  content: "";
   flex: none;
   width: 10px;
   height: 10px;
@@ -725,7 +732,7 @@ body table:has(thead) {
 }
 
 .hub-link::after {
-  content: '';
+  content: "";
   width: 8px;
   height: 8px;
   margin-left: 2px;
@@ -748,7 +755,7 @@ body table:has(thead) {
 }
 
 .hub-ext::after {
-  content: '';
+  content: "";
   flex: none;
   width: 7px;
   height: 7px;
@@ -820,7 +827,9 @@ html.js .hub-reveal--pending.is-visible {
   align-items: center;
   min-height: clamp(560px, 86vh, 820px);
   padding-block: var(--header-height) var(--spacing-xl);
-  background: var(--surface-brand); /* white text stays legible before the photo loads */
+  background: var(
+    --surface-brand
+  ); /* white text stays legible before the photo loads */
   color: var(--color-on-brand);
   overflow: hidden;
 }
@@ -881,7 +890,7 @@ html.js .hub-reveal--pending.is-visible {
 
 /* the castle-square device: a gold bar at the panel's top-left corner */
 .hub-hero__panel::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: 0;
@@ -904,7 +913,7 @@ html.js .hub-reveal--pending.is-visible {
 }
 
 .hub-hero__eyebrow::before {
-  content: '';
+  content: "";
   width: 10px;
   height: 10px;
   background: var(--hub-gold);
@@ -1044,7 +1053,9 @@ html.js .hub-reveal--pending.is-visible {
   width: 18px;
   height: 18px;
   border: 1px solid var(--color-on-brand-soft);
-  transition: background-color 240ms linear, border-color 240ms linear;
+  transition:
+    background-color 240ms linear,
+    border-color 240ms linear;
 }
 
 .hub-stats__squares i.is-on {
@@ -1121,10 +1132,10 @@ html.js .hub-reveal--pending.is-visible {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   grid-template-areas:
-    'mark head'
-    'tagline tagline'
-    'tags tags'
-    'cta cta';
+    "mark head"
+    "tagline tagline"
+    "tags tags"
+    "cta cta";
   column-gap: var(--spacing-lg);
   padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
   background: var(--color-bg-alt);
@@ -1139,20 +1150,24 @@ html.js .hub-reveal--pending.is-visible {
     border-color var(--transition-base);
 }
 
-html[data-color-mode='dark'] .hub-card {
+html[data-color-mode="dark"] .hub-card {
   --c-accent: var(--c-dark, var(--hub-gold));
   --c-accent-alt: var(--c-alt-dark, var(--hub-gold));
 }
 
 /* 6 px two-tone accent bar along the top edge; scaled to 0 until hover/focus */
 .hub-card::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
   height: 6px;
-  background: linear-gradient(90deg, var(--c-accent) 0 72%, var(--c-accent-alt) 72% 100%);
+  background: linear-gradient(
+    90deg,
+    var(--c-accent) 0 72%,
+    var(--c-accent-alt) 72% 100%
+  );
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.45s var(--hub-ease-out);
@@ -1289,7 +1304,7 @@ html[data-color-mode='dark'] .hub-card {
 }
 
 .hub-mark--frame::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 6px;
   border: 2px solid var(--mark-frame, #00d9ff);
@@ -1297,7 +1312,7 @@ html[data-color-mode='dark'] .hub-card {
 }
 
 .hub-mark--corner::after {
-  content: '';
+  content: "";
   position: absolute;
   right: 0;
   bottom: 0;
@@ -1306,7 +1321,7 @@ html[data-color-mode='dark'] .hub-card {
   background: var(--mark-corner, #00d9ff);
 }
 
-html[data-color-mode='dark'] .hub-mark--logo {
+html[data-color-mode="dark"] .hub-mark--logo {
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
 }
 
@@ -1349,7 +1364,7 @@ html[data-color-mode='dark'] .hub-mark--logo {
 
 /* castle-square device: a gold square outline overlapping the top-left corner */
 .hub-two-col__media::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -12px;
   left: -12px;
@@ -1447,7 +1462,7 @@ html[data-color-mode='dark'] .hub-mark--logo {
 }
 
 .hub-tile__title::before {
-  content: '';
+  content: "";
   flex: none;
   width: 10px;
   height: 10px;
@@ -1500,7 +1515,7 @@ html[data-color-mode='dark'] .hub-mark--logo {
 
 /* castle-square device, half-cropped at the top-right corner */
 .hub-cta::after {
-  content: '';
+  content: "";
   position: absolute;
   top: -130px;
   right: -60px;

@@ -15,32 +15,32 @@
     loading="lazy"
     decoding="async"
     class="hub-prose-img"
-  >
+  />
 </template>
 
 <script setup lang="ts">
 const props = defineProps({
-  src: { type: String, default: '' },
-  alt: { type: String, default: '' },
+  src: { type: String, default: "" },
+  alt: { type: String, default: "" },
   width: { type: [String, Number], default: undefined },
   height: { type: [String, Number], default: undefined },
-})
+});
 
-const contentId = inject<Ref<string>>('contentId', ref(''))
+const contentId = inject<Ref<string>>("contentId", ref(""));
 
-const config = useRuntimeConfig()
+const config = useRuntimeConfig();
 
 // Same resolution as the layer: co-located content assets relative to the document,
 // public paths prefixed with app.baseURL.
 const refinedSrc = computed(() => {
   try {
-    const resolved = resolveContentImage(props.src, unref(contentId))
-    if (!resolved) return ''
-    const basePath = (config.app as { baseURL?: string }).baseURL || ''
-    if (!basePath || basePath === '/') return resolved
-    return basePath.replace(/\/$/, '') + resolved
+    const resolved = resolveContentImage(props.src, unref(contentId));
+    if (!resolved) return "";
+    const basePath = (config.app as { baseURL?: string }).baseURL || "";
+    if (!basePath || basePath === "/") return resolved;
+    return basePath.replace(/\/$/, "") + resolved;
   } catch {
-    return props.src || ''
+    return props.src || "";
   }
-})
+});
 </script>

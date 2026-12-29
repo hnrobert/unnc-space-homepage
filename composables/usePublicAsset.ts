@@ -5,7 +5,7 @@
  * Pages project subpath; the layer's own components do exactly this internally.
  */
 export function usePublicAsset() {
-  const base = useRuntimeConfig().app.baseURL || '/'
-  const prefix = base.endsWith('/') ? base : `${base}/`
-  return (path: string): string => prefix + path.replace(/^\/+/, '')
+  const base = useRuntimeConfig().app.baseURL || "/";
+  const prefix = base.endsWith("/") ? base : `${base}/`;
+  return (path: string): string => prefix + path.replace(/^\/+/, "");
 }

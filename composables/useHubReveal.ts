@@ -12,30 +12,32 @@
  */
 export function useHubReveal(root: Ref<HTMLElement | null>) {
   onMounted(() => {
-    const scope = root.value
-    if (!scope) return
+    const scope = root.value;
+    if (!scope) return;
     // Hydration happened: tell the body-end script its safety net is not needed.
-    ;(window as unknown as { __hubReveal?: boolean }).__hubReveal = true
-    const pending = scope.querySelectorAll<HTMLElement>('.hub-reveal--pending')
-    if (!pending.length) return
+    (window as unknown as { __hubReveal?: boolean }).__hubReveal = true;
+    const pending = scope.querySelectorAll<HTMLElement>(".hub-reveal--pending");
+    if (!pending.length) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      pending.forEach((el) => el.classList.remove('hub-reveal--pending'))
-      return
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      pending.forEach((el) => el.classList.remove("hub-reveal--pending"));
+      return;
     }
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          entry.target.classList.add('is-visible')
-          io.unobserve(entry.target)
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
-    pending.forEach((el) => io.observe(el))
-    onBeforeUnmount(() => io.disconnect())
-  })
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    pending.forEach((el) => io.observe(el));
+    onBeforeUnmount(() => io.disconnect());
+  });
 }
