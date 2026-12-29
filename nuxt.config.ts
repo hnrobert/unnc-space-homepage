@@ -126,6 +126,11 @@ export default defineNuxtConfig({
         externalUrl: "https://www.nottingham.edu.cn",
         externalLabelKey: "footer.universityLink",
       },
+      // Page sizes of the section listings; a section not listed here
+      // shows everything on one page. Needs markuxt ≥ 0.1.43.
+      pagination: {
+        news: 10,
+      },
     },
   },
 });
