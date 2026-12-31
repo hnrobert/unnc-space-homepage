@@ -13,9 +13,9 @@
       />
     </div>
 
-    <!-- Castle-square grid overlay: an inline SVG pattern that drifts one tile
-         per cycle. Stroke colour is the --hub-gold token, so it follows the
-         colour mode with no JS. -->
+    <!-- Castle-square grid overlay: a static inline SVG pattern. Stroke
+         colour is the --hub-gold token, so it follows the colour mode with
+         no JS. -->
     <svg class="hub-hero__grid" aria-hidden="true" focusable="false">
       <defs>
         <pattern

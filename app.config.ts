@@ -25,7 +25,6 @@ export interface HubCommunity {
   kindKey: string;
   taglineKey: string;
   /** Proper nouns / short labels — not translated through i18n. */
-  tags: { en: string[]; "zh-CN": string[] };
   /** Top accent bar + hover frame per colour mode. */
   accent: { light: string; dark: string };
   /** Second colour of the two-tone bar (defaults to `accent`). */
@@ -57,10 +56,6 @@ export default defineAppConfig({
         nameZhKey: "communities.aim.nameZh",
         kindKey: "communities.aim.kind",
         taglineKey: "communities.aim.tagline",
-        tags: {
-          en: ["RoboMaster", "Robotics", "Student team"],
-          "zh-CN": ["RoboMaster", "机器人", "学生战队"],
-        },
         accent: { light: "#111111", dark: "#f2f2f2" },
         // White wordmark on a transparent PNG — shown on a black tile.
         logo: {
@@ -79,10 +74,6 @@ export default defineAppConfig({
         nameZhKey: "communities.cpu.nameZh",
         kindKey: "communities.cpu.kind",
         taglineKey: "communities.cpu.tagline",
-        tags: {
-          en: ["Computer Science", "AI", "Workshops"],
-          "zh-CN": ["计算机科学", "人工智能", "工作坊"],
-        },
         accent: { light: "#f7d447", dark: "#f7d447" },
         // The society's own sticker is a full square — no inset.
         logo: {
@@ -101,10 +92,6 @@ export default defineAppConfig({
         nameZhKey: "communities.trent105.nameZh",
         kindKey: "communities.trent105.kind",
         taglineKey: "communities.trent105.tagline",
-        tags: {
-          en: ["AI", "Digital twin", "Ports"],
-          "zh-CN": ["人工智能", "数字孪生", "智慧港口"],
-        },
         accent: { light: "#0a2540", dark: "#00d9ff" },
         accentAlt: { light: "#00d9ff", dark: "#009bc1" },
         // No logo of its own → the University mark.
@@ -119,10 +106,6 @@ export default defineAppConfig({
         nameZhKey: "communities.csl.nameZh",
         kindKey: "communities.csl.kind",
         taglineKey: "communities.csl.tagline",
-        tags: {
-          en: ["Control systems", "Robotics", "Aerospace"],
-          "zh-CN": ["控制系统", "机器人", "航空航天"],
-        },
         accent: { light: "#00d9ff", dark: "#00d9ff" },
         accentAlt: { light: "#0a2540", dark: "#9fa8b1" },
         // No logo of its own → the University mark.

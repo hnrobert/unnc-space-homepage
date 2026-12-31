@@ -16,11 +16,6 @@
       <span class="hub-card__name-other">{{ t(otherNameKey) }}</span>
     </div>
     <p class="hub-card__tagline">{{ t(community.taglineKey) }}</p>
-    <div class="hub-card__tags">
-      <span v-for="tag in tags" :key="tag" class="hub-card__tag">{{
-        tag
-      }}</span>
-    </div>
     <span class="hub-card__cta">
       {{ t("hub.communities.visit") }}
       <span class="hub-card__cta-arrow" aria-hidden="true"></span>
@@ -38,11 +33,6 @@ const { t } = useI18n();
 const locale = useActiveLocale();
 
 const isZh = computed(() => locale.value === "zh-CN");
-const tags = computed(
-  () =>
-    props.community.tags[isZh.value ? "zh-CN" : "en"] ??
-    props.community.tags.en,
-);
 // The other-language name as the sub-line. Resolved through explicit keys —
 // never by reading $i18n.messages directly, which renders raw keys.
 const otherNameKey = computed(() =>

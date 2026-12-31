@@ -116,8 +116,6 @@
         }}</NuxtLink>
       </div>
     </section>
-
-    <HubCtaBand />
   </div>
 </template>
 

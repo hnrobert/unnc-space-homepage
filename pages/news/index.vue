@@ -20,7 +20,6 @@
         </div>
 
         <div class="news-empty" v-else>
-          <div class="news-empty__icon" aria-hidden="true">📰</div>
           <h2>{{ t("news.noNews") }}</h2>
           <p>{{ t("news.checkBack") }}</p>
         </div>
@@ -90,11 +89,6 @@ useHead(
   background: var(--color-bg-alt);
   border-radius: var(--radius-2xl);
   border: 1px dashed var(--color-border);
-}
-
-.news-empty__icon {
-  font-size: 4rem;
-  margin-bottom: var(--spacing-lg);
 }
 
 .news-empty h2 {

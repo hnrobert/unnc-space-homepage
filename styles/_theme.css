@@ -70,8 +70,7 @@
      4.67:1 / 5.16:1 over the worst case. */
   --header-bg: rgb(250 246 239 / 0.97);
   --header-bg-strong: rgb(250 246 239 / 0.98);
-  --header-shadow:
-    0 1px 0 rgb(16 38 59 / 0.08), 0 8px 24px rgb(16 38 59 / 0.06);
+  --header-shadow: 0 1px 0 rgb(16 38 59 / 0.08);
   --nav-hover-bg: rgb(16 38 59 / 0.06);
 
   --accent-soft: rgb(222 180 6 / 0.16);
@@ -169,7 +168,7 @@ html[data-color-mode="dark"] {
     12 27 44 / 0.9
   ); /* 0.82 let a bright hero sky lift the veil to 4.65:1 for muted text */
   --header-bg-strong: rgb(12 27 44 / 0.96);
-  --header-shadow: 0 1px 0 rgb(255 255 255 / 0.06), 0 8px 24px rgb(0 0 0 / 0.3);
+  --header-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
   --nav-hover-bg: rgb(244 240 232 / 0.08);
 
   --accent-soft: rgb(235 197 29 / 0.16);
@@ -284,7 +283,6 @@ html[lang="zh-CN"] body .news-post-page .news-post__title {
 
 .hub-hero :focus-visible,
 .hub-stats :focus-visible,
-.hub-cta :focus-visible,
 .hub-footer :focus-visible {
   outline-color: var(--hub-gold);
 }
@@ -394,7 +392,6 @@ body .btn.btn-primary {
 
 body .btn.btn-primary:hover {
   background: var(--surface-brand-strong);
-  box-shadow: var(--accent-shadow-soft);
 }
 
 body .btn.btn-secondary {
@@ -408,27 +405,23 @@ body .btn.btn-secondary:hover {
   color: var(--color-bg);
 }
 
-/* Gold primary / outlined secondary on the blue bands (hero, CTA). */
-body .hub-hero .btn-primary,
-body .hub-cta .btn-primary {
+/* Gold primary / outlined secondary on the blue hero band. */
+body .hub-hero .btn-primary {
   background: var(--hub-gold);
   color: var(--color-on-accent);
 }
 
-body .hub-hero .btn-primary:hover,
-body .hub-cta .btn-primary:hover {
+body .hub-hero .btn-primary:hover {
   background: var(--color-accent-hover);
   color: var(--color-on-accent);
 }
 
-body .hub-hero .btn-secondary,
-body .hub-cta .btn-secondary {
+body .hub-hero .btn-secondary {
   color: var(--color-on-brand);
   border-color: var(--color-on-brand-soft);
 }
 
-body .hub-hero .btn-secondary:hover,
-body .hub-cta .btn-secondary:hover {
+body .hub-hero .btn-secondary:hover {
   background: rgb(255 255 255 / 0.08);
   color: var(--color-on-brand);
 }
@@ -472,7 +465,7 @@ body .news-card .news-card__title {
 
 body .news-card.news-card:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
   border-color: var(--hub-border-strong);
 }
 
@@ -852,16 +845,14 @@ html.js .hub-reveal--pending.is-visible {
   will-change: transform;
 }
 
-/* Castle-square grid overlay (inline SVG); drifts one tile per cycle. */
+/* Castle-square grid overlay (inline SVG), static. Sized explicitly — an
+   inline SVG with `auto` size is 300 × 150. */
 .hub-hero__grid {
   position: absolute;
-  top: -40px;
-  left: 0;
+  inset: 0;
   z-index: -1;
-  /* one extra tile right and top so the 40 px drift never exposes an edge;
-     sized explicitly — an inline SVG with `auto` size is 300 × 150 */
-  width: calc(100% + 40px);
-  height: calc(100% + 40px);
+  width: 100%;
+  height: 100%;
   color: var(--hub-gold);
   opacity: 0.55;
   pointer-events: none;
@@ -886,7 +877,7 @@ html.js .hub-reveal--pending.is-visible {
   width: min(600px, 100%);
   padding: clamp(28px, 4vw, 48px);
   background: var(--surface-brand);
-  box-shadow: var(--shadow-xl);
+  border: 1px solid rgb(255 255 255 / 0.14);
 }
 
 /* the castle-square device: a gold bar at the panel's top-left corner */
@@ -971,10 +962,6 @@ html.js .hub-reveal--pending.is-visible {
 
   html.js .hub-hero__panel > *:nth-child(4) {
     animation-delay: 240ms;
-  }
-
-  .hub-hero__grid {
-    animation: hubGridDrift 18s linear infinite alternate;
   }
 }
 
@@ -1134,7 +1121,6 @@ html.js .hub-reveal--pending.is-visible {
   grid-template-areas:
     "mark head"
     "tagline tagline"
-    "tags tags"
     "cta cta";
   column-gap: var(--spacing-lg);
   padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-lg);
@@ -1176,7 +1162,7 @@ html[data-color-mode="dark"] .hub-card {
 .hub-card:hover,
 .hub-card:focus-visible {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
   border-color: var(--hub-border-strong);
 }
 
@@ -1226,28 +1212,6 @@ html[data-color-mode="dark"] .hub-card {
   font-size: 1rem;
   line-height: 1.6;
   color: var(--color-text);
-}
-
-/* The tags row is the card's 1fr row, so on a card whose text is shorter than
-   its row neighbours it is taller than its badges. Keep the badges at their own
-   height, packed to the top — never stretched to the row. */
-.hub-card__tags {
-  grid-area: tags;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  align-content: flex-start;
-  gap: var(--spacing-xs);
-  margin-bottom: var(--spacing-lg);
-}
-
-.hub-card__tag {
-  padding: 3px 8px;
-  font-size: 0.75rem;
-  line-height: 1.4;
-  border: 1px solid var(--color-border);
-  background: var(--hub-surface-tint);
-  color: var(--color-text-muted);
 }
 
 .hub-card__cta {
@@ -1370,10 +1334,8 @@ html[data-color-mode="dark"] .hub-mark--logo {
 }
 
 .hub-facts {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--spacing-md);
   margin: var(--spacing-xl) 0 0;
+  border-top: 1px solid var(--hub-border-strong);
 }
 
 .hub-facts + .hub-source {
@@ -1381,44 +1343,61 @@ html[data-color-mode="dark"] .hub-mark--logo {
 }
 
 .hub-facts > div {
-  padding-top: var(--spacing-md);
-  border-top: 3px solid var(--hub-gold);
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .hub-facts dt {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 1.375rem;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.3;
   color: var(--color-primary);
 }
 
 .hub-facts dd {
+  align-self: center;
   margin: 0;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--color-text-muted);
 }
 
+/* One large tile on the left (spanning two rows), two smaller ones stacked on
+   the right — no card chrome, the photographs carry the tiles. */
 .hub-tiles {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--hub-grid-gap);
 }
 
 .hub-tile {
   display: flex;
   flex-direction: column;
-  background: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
+}
+
+.hub-tile:first-child {
+  grid-row: span 2;
 }
 
 .hub-tile__media {
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--surface-brand); /* placeholder while the lazy photo loads */
+}
+
+.hub-tile:first-child .hub-tile__media {
+  flex: 1;
+  aspect-ratio: auto;
+  min-height: 0;
+}
+
+.hub-tile:first-child .hub-tile__body {
+  flex: 0 0 auto;
 }
 
 .hub-tile__media img {
@@ -1468,6 +1447,15 @@ html[data-color-mode="dark"] .hub-mark--logo {
   .hub-tiles {
     grid-template-columns: 1fr;
   }
+
+  .hub-tile:first-child {
+    grid-row: auto;
+  }
+
+  .hub-tile:first-child .hub-tile__media {
+    flex: none;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1477,74 +1465,18 @@ html[data-color-mode="dark"] .hub-mark--logo {
 }
 
 /* --------------------------------------------------------------------------
-   10. Latest news + closing CTA band
+   10. Latest news
    -------------------------------------------------------------------------- */
 .hub-news-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--hub-grid-gap);
   margin-bottom: var(--spacing-xl);
 }
 
-@media (min-width: 1200px) {
-  .hub-news-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.hub-cta {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--hub-section-y);
-  background: var(--surface-brand);
-  color: var(--color-on-brand);
-}
-
-/* castle-square device, half-cropped at the top-right corner */
-.hub-cta::after {
-  content: "";
-  position: absolute;
-  top: -130px;
-  right: -60px;
-  width: 260px;
-  height: 260px;
-  border: 3px solid var(--hub-gold);
-  opacity: 0.5;
-  pointer-events: none;
-}
-
-.hub-cta .hub-title {
-  margin: 0 0 var(--spacing-md);
-  color: var(--color-on-brand);
-}
-
-.hub-cta p {
-  margin: 0 0 var(--spacing-xl);
-  max-width: 36em;
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--color-on-brand-muted);
-}
-
-.hub-cta__actions {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-md);
-}
-
-@media (max-width: 900px) {
-  .hub-cta::after {
-    top: -200px;
-    right: -120px;
-    width: 200px;
-    height: 200px;
-  }
-}
-
 @media (max-width: 640px) {
-  .hub-cta::after {
-    display: none; /* the device would cross the heading at phone widths */
+  .hub-news-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1677,16 +1609,6 @@ html[data-color-mode="dark"] .hub-mark--logo {
   }
 }
 
-@keyframes hubGridDrift {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: translate3d(-40px, 40px, 0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto; /* the layer sets smooth scrolling */
@@ -1694,10 +1616,6 @@ html[data-color-mode="dark"] .hub-mark--logo {
 
   html.js .hub-reveal--pending {
     opacity: 1;
-    animation: none;
-  }
-
-  .hub-hero__grid {
     animation: none;
   }
 

@@ -17,7 +17,7 @@
 
 The site extends the markuxt layer and keeps its header, language switcher, colour-mode toggle, news pages and error page. On top of that the hub:
 
-- **replaces the home page** (`pages/index.vue`) with a hero, a sourced numbers strip, the community cards, a short introduction to the university, a "Life at UNNC" section, the latest news and a closing call to action;
+- **replaces the home page** (`pages/index.vue`) with a hero, a sourced numbers strip, the community cards, a short introduction to the university, a "Life at UNNC" section and the latest news;
 - **replaces the footer** (`components/AppFooter.vue`) with a version that carries the disclaimer above, links the communities and credits Nuxt and markuxt;
 - **adds an About page** (`pages/about.vue`) with the university facts, an explanation of the portal, and the full credits and source list;
 - **adds a site-wide "Skip to content" link** (`layouts/default.vue`, a layout override): it is the first element of the document, so it is the first Tab stop on every page and moves focus to the `<main>` landmark;
@@ -43,7 +43,7 @@ The site extends the markuxt layer and keeps its header, language switcher, colo
 │   │   └── ProseImg.vue           # Markdown image override: a plain <img> (hydration fix)
 │   ├── HubDisclaimer.vue          # The "not an official publication" box (footer + About page)
 │   └── Hub*.vue                   # HubHero, HubStats, HubSectionHead, HubCommunityCard,
-│                                  # HubCommunityMark, HubLifeTile, HubCtaBand
+│                                  # HubCommunityMark, HubLifeTile
 ├── composables/
 │   ├── usePublicAsset.ts          # The ONLY way to build an asset URL (base-path safe)
 │   ├── useHubReveal.ts            # Scroll-reveal observer (progressive; reduced-motion aware)
@@ -78,7 +78,7 @@ The site extends the markuxt layer and keeps its header, language switcher, colo
 
 - a body-end script in `nuxt.config.ts` marks the `.hub-reveal` elements that start _below_ the viewport as pending (never under `prefers-reduced-motion`); they are hidden only under `html.js`, revealed by `composables/useHubReveal.ts` (one `IntersectionObserver`, staggered through `--i`), and un-hidden statically after four seconds if no page ever mounted — content can never stay invisible;
 - the stats strip server-renders its **final** values and counts up once, when it scrolls into view (`HubStats.vue`); it rewinds only on the client and only once a frame has actually fired;
-- the hero photo parallaxes by at most 24 px (passive scroll listener → one transform write per frame) and the square-grid overlay drifts one tile per 18 s; both are off under reduced motion;
+- the hero photo parallaxes by at most 24 px (passive scroll listener → one transform write per frame) and the square-grid overlay is static; the parallax is off under reduced motion;
 - cards lift 4 px on hover/focus with the two-tone accent bar sweeping in — pure CSS, neutralised by the reduced-motion rules at the end of `_theme.css`.
 
 **Fonts.** Lora (latin subset, variable 400–700) is self-hosted from `src/public/fonts/` through a _relative_ `@font-face` URL in `_tokens.css`, so Vite emits it next to the entry stylesheet under `_nuxt/` with a hashed name — base-path safe. `plugins/head-fixups.ts` removes the layer's Google Fonts `<link>`s (nothing on the site uses Fraunces or DM Sans, and a render-blocking request to `fonts.googleapis.com` is slow in mainland China) and prefixes the favicon hrefs with the base. Chinese text deliberately uses the system sans stack (PingFang SC / HarmonyOS Sans / Microsoft YaHei); Chinese headings break at punctuation only (`word-break: keep-all`).
@@ -128,11 +128,11 @@ All interface text is in `src/i18n/en.json` and `src/i18n/zh-CN.json` as flat do
 
 ### Adding a community
 
-1. Add one entry to `hub.communities` in `app.config.ts`: `id`, `url`, the six i18n key names, three tags per language, an `accent` pair (light / dark) and either a `logo: { light, dark }` pair (files under `src/public/images/communities/`) or a `monogram` and `tile` colours.
+1. Add one entry to `hub.communities` in `app.config.ts`: `id`, `url`, the i18n key names, an `accent` pair (light / dark) and, when the team has its own mark, a `logo: { light, dark }` pair (files under `src/public/images/communities/`).
 2. Add six keys to **each** locale file: `communities.<id>.short`, `.name`, `.nameEn`, `.nameZh`, `.kind`, `.tagline`.
 3. Open a pull request. The card grid, the footer and the About page pick the entry up automatically.
 
-Do not use the University's logo or coat of arms as a community mark; if a team has no mark of its own, use a monogram tile.
+A community without a `logo` entry falls back to the University's square castle mark (the site icon).
 
 ### Navigation and contact
 
@@ -163,7 +163,7 @@ The photographs were resized with [sharp](https://sharp.pixelplumbing.com/) to a
 | `images/communities/aim-wordmark-light.png` | [`unnc-aim/aim-style-marp-template`](https://github.com/unnc-aim/aim-style-marp-template) `assets/logo.png` (white wordmark) | trimmed, 480 px wide, palette PNG — shown on a black tile                                     |
 | `images/communities/cpu-mark.png`           | [`CompPsyUnion/Decrypting`](https://github.com/CompPsyUnion/Decrypting) `assets/crossover-logo-transparent.png`              | the CPU sticker is the left square of that CPU × AIM banner; cropped and resized to 256 × 256 |
 
-Trent 105 and CSL have no dedicated mark — their sites use the University's castle mark, which the hub must not use — so they get hub-made typographic monogram tiles (`T105`, `CSL`) rendered inline. Any team can supply a `logo: { light, dark }` pair later without code changes.
+Trent 105 and CSL have no dedicated mark, so their cards fall back to the University's square castle mark. Any team can supply a `logo: { light, dark }` pair later without code changes.
 
 ### Hub mark and font
 
